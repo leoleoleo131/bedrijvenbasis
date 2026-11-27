@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '@/components/home/Hero'
 import UspBar from '@/components/home/UspBar'
 import UnitsGrid from '@/components/home/UnitsGrid'
-import VergaderruimteTeaser from '@/components/home/VergaderruimteTeaser'
+import VergaderruimteReserveren from '@/components/home/VergaderruimteReserveren'
 import OverDeBasis from '@/components/home/OverDeBasis'
 import LogoCarousel from '@/components/home/LogoCarousel'
 import ContactCta from '@/components/home/ContactCta'
@@ -59,7 +59,7 @@ export default function HomePage() {
       <Hero />
       <UspBar />
       <UnitsGrid />
-      <VergaderruimteTeaser />
+      <VergaderruimteReserveren />
       <OverDeBasis />
       <FotoGrid />
       <LogoCarousel />

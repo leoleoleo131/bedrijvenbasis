@@ -52,7 +52,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4">
           <Button href="/kantoren/" variant="primary">Bekijk vrije kantoren</Button>
           {actieLoopt ? (
-            <Button href="/vergaderruimte/#reserveren" variant="ghost-light" className="gap-2">
+            <Button href="/#reserveren" variant="ghost-light" className="gap-2">
               Vergaderruimte gratis proberen
               <span className="text-[11px] font-semibold uppercase tracking-wide bg-primary text-black rounded px-1.5 py-0.5">
                 t/m feb
