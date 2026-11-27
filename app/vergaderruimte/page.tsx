@@ -35,11 +35,11 @@ const faqItems = [
   },
   {
     vraag: 'Hoe reserveer ik de vergaderruimte?',
-    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1, 2 of 4 uur of de hele dag) en vul je naam of bedrijfsnaam in. Huurders hoeven verder niets in te vullen; wie geen kantoor huurt, vult ook e-mail en factuurgegevens in. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis reserveren. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
+    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1, 2 of 4 uur of de hele dag) en vul je naam of bedrijfsnaam in. Huurders hoeven verder niets in te vullen; wie geen kantoor huurt, vult ook e-mail en factuurgegevens in. Huurders van de Basis reserveren 1 of 2 uur gratis en krijgen 50% korting op een dagdeel of hele dag. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
   },
   {
     vraag: 'Wat kost de vergaderruimte?',
-    antwoord: 'Twee uur kost €35, een dagdeel (4 uur) €65 en een hele dag (8 uur) €120, allemaal excl. btw. Koffie, thee en water zijn inbegrepen. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis gebruiken. Twee of meer blokken achter elkaar worden wel gefactureerd.',
+    antwoord: 'Twee uur kost €45, een dagdeel (4 uur) €85 en een hele dag (8 uur) €160, allemaal excl. btw. Koffie, thee en water zijn inbegrepen. Huurders van de Basis gebruiken de ruimte 1 of 2 uur gratis en krijgen 50% korting op een dagdeel (€42,50) of hele dag (€80). Twee of meer blokken van 2 uur achter elkaar worden gefactureerd met huurderskorting.',
   },
   {
     vraag: 'Is er gratis parkeren bij de vergaderruimte?',

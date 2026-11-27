@@ -12,16 +12,17 @@ export const reserveren = {
 
   // Tarieven (excl. btw), klein getoond onder de kalender
   tarieven: [
-    { label: '2 uur', prijs: 35 },
-    { label: 'Dagdeel (4 uur)', prijs: 65 },
-    { label: 'Hele dag (8 uur)', prijs: 120 },
+    { label: '2 uur', prijs: 45 },
+    { label: 'Dagdeel (4 uur)', prijs: 85 },
+    { label: 'Hele dag (8 uur)', prijs: 160 },
   ],
 
-  // Huurders: momenteel één blok van max. 2 uur gratis
+  // Huurders: 1 of 2 uur gratis, dagdeel en hele dag met korting
   huurderGratis: true,
-  huurderTekst: 'Huurder van de Basis? Momenteel één blok van max. 2 uur gratis.',
+  huurderKorting: 50, // procent, op dagdeel en hele dag
+  huurderTekst: 'Huurder van de Basis? 1 of 2 uur is gratis, een dagdeel of hele dag krijg je 50% korting.',
   huurderVoorwaarden:
-    'Gratis geldt voor één blok van maximaal 2 uur per keer. Twee of meer blokken achter elkaar zijn niet toegestaan als gratis gebruik: die worden wel gefactureerd volgens het tarief.',
+    'Gratis geldt voor één blok van maximaal 2 uur per keer. Twee of meer blokken achter elkaar tellen niet als gratis gebruik: die worden gefactureerd met 50% huurderskorting.',
 
   // Openingstijden vergaderruimte (hele uren). Laatste blok eindigt om `eindUur`.
   beginUur: 9,
@@ -38,3 +39,15 @@ export const reserveren = {
 }
 
 export type ReserverenConfig = typeof reserveren
+
+// Prijs excl. btw voor een boeking. 0 = gratis.
+export function prijsVoor(uren: number, huurder: boolean): number {
+  const t = reserveren.tarieven
+  const basis = uren <= 2 ? t[0].prijs : uren <= 4 ? t[1].prijs : t[2].prijs
+  if (!huurder) return basis
+  if (reserveren.huurderGratis && uren <= 2) return 0
+  return basis * (100 - reserveren.huurderKorting) / 100
+}
+
+export const euro = (n: number) =>
+  '€' + (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','))

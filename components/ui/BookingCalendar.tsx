@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Check, Loader2 } from 'lucide-react'
-import { reserveren as cfg } from '@/data/reserveren'
+import { reserveren as cfg, prijsVoor, euro } from '@/data/reserveren'
 
 type Bezet = { datum: string; van: number; tot: number }
 type Status = 'idle' | 'versturen' | 'klaar' | 'fout'
@@ -452,7 +452,7 @@ export default function BookingCalendar() {
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary rounded-btn font-medium text-sm hover:bg-primary-hover transition-colors disabled:opacity-60"
                   >
                     {status === 'versturen' && <Loader2 size={16} className="animate-spin" />}
-                    Reserveer {uur(van)} tot {uur(van + uren)}{huurder === true && cfg.huurderGratis && uren <= 2 ? ', gratis' : ''}
+                    Reserveer {uur(van)} tot {uur(van + uren)}{huurder !== null ? (prijsVoor(uren, huurder) === 0 ? ', gratis' : `, ${euro(prijsVoor(uren, huurder))} excl. btw`) : ''}
                   </button>
                 </form>
               )}
@@ -465,7 +465,7 @@ export default function BookingCalendar() {
         {cfg.tarieven.map((t, i) => (
           <span key={t.label}>{i > 0 ? ' · ' : ''}{t.label} €{t.prijs}</span>
         ))}
-        .
+        . Huurders: 1 en 2 uur gratis, dagdeel en hele dag {cfg.huurderKorting}% korting.
       </p>
       {isDemo && (
         <p className="text-[11px] text-center text-muted py-2 border-t border-black/5">Demo-modus: reserveringen worden alleen lokaal opgeslagen tot de Apps Script-URL is ingevuld.</p>
