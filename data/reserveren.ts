@@ -7,7 +7,7 @@ export const reserveren = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbyRFHgnFS0S-lHA3Hj5taPuUguj3CixYm3vIpNr-zBfIL2OKEmVCROZQ2zATUBCHqg/exec',
 
   // Periode waarin geboekt kan worden (inclusief). Formaat JJJJ-MM-DD.
-  vanaf: '2026-12-01',
+  vanaf: '2026-11-01',
   tot: '2027-02-28',
 
   // Tarieven (excl. btw), klein getoond onder de kalender

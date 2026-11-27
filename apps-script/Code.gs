@@ -12,7 +12,7 @@
 
 // Instellingen (houd gelijk aan data/reserveren.ts)
 var CONFIG = {
-  vanaf: '2026-12-01',
+  vanaf: '2026-11-01',
   tot: '2027-02-28',
   beginUur: 9,
   eindUur: 17,
@@ -79,6 +79,7 @@ function doPost(e) {
     if (CONFIG.duurOpties.indexOf(uren) === -1) return fout_('Kies 1, 2 of 4 uur of de hele dag.');
     if (isNaN(van) || van < CONFIG.beginUur || van + uren > CONFIG.eindUur) return fout_('Dit tijdstip is niet beschikbaar.');
     if (datum < vandaag_()) return fout_('Deze datum is al voorbij.');
+    if (datum === vandaag_() && van <= parseInt(Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'H'), 10)) return fout_('Dit tijdstip is al voorbij.');
 
     var tot = van + uren;
     var rijen = actieveRijen_();
