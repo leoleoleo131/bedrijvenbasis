@@ -1,6 +1,6 @@
 # Bedrijfsverzamelgebouw de Basis
 
-> Kantoorruimte en vergaderruimte huren in Leeuwarden — all-inclusive, flexibel, gratis parkeren, 24/7 toegang.
+> Kantoorruimte en vergaderruimte huren in Leeuwarden. All-inclusive, flexibel, gratis parkeren, 24/7 toegang.
 
 De Basis is een bedrijfsverzamelgebouw aan de Mr. P.J. Troelstraweg 149 in Leeuwarden, vlakbij het centrum en direct bereikbaar via de A31. Meer dan 20 bedrijven uit verschillende sectoren zijn er gevestigd. Gericht op zzp'ers en kleine teams uit Leeuwarden en omgeving: Dokkum, Drachten, Heerenveen en Sneek.
 

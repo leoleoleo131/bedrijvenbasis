@@ -38,26 +38,26 @@ const plannen = [
 ]
 
 const voordelen = [
-  'Scheiding privé en zakelijk — je thuisadres blijft privé',
-  'Professionele uitstraling — een kantorengebouw ziet er professioneler uit dan thuis',
-  'KVK-geschikt — het adres voldoet volledig aan de eisen van de Kamer van Koophandel',
-  'Flexibel werken — jij bepaalt waar je werkt: thuis, onderweg of op een werkplek',
+  'Scheiding privé en zakelijk: je thuisadres blijft privé',
+  'Professionele uitstraling: een kantorengebouw ziet er professioneler uit dan thuis',
+  'KVK-geschikt: het adres voldoet volledig aan de eisen van de Kamer van Koophandel',
+  'Flexibel werken: jij bepaalt waar je werkt, thuis, onderweg of op een werkplek',
 ]
 
 const doelgroep = [
-  'Thuiswerkers — scheiding privé en zakelijk adres',
-  'Freelancers — professioneel zakelijk postadres',
-  'Startups — laagdrempelig kantooradres zonder vaste kosten',
-  'E-commerce — post centraal geregeld',
-  'Coaches — adres voor inschrijving, klanten ontvangen op afspraak',
-  'Consultants — flexibel werken met professioneel imago',
-  'Online bedrijven — zakelijk postadres voor rechtmatigheid',
+  'Thuiswerkers: scheiding privé en zakelijk adres',
+  'Freelancers: professioneel zakelijk postadres',
+  'Startups: laagdrempelig kantooradres zonder vaste kosten',
+  'E-commerce: post centraal geregeld',
+  'Coaches: adres voor inschrijving, klanten ontvangen op afspraak',
+  'Consultants: flexibel werken met professioneel imago',
+  'Online bedrijven: zakelijk postadres voor rechtmatigheid',
 ]
 
 const faqItems = [
   {
     vraag: 'Wat is een virtueel kantoor precies?',
-    antwoord: 'Een virtueel kantoor geeft je een zakelijk postadres zonder dat je een vaste werkruimte huurt. Je bedrijf staat officieel ingeschreven op het adres van de Basis (Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden). Je werkt zelf waar je wilt — thuis, onderweg of elders.',
+    antwoord: 'Een virtueel kantoor geeft je een zakelijk postadres zonder dat je een vaste werkruimte huurt. Je bedrijf staat officieel ingeschreven op het adres van de Basis (Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden). Je werkt zelf waar je wilt: thuis, onderweg of elders.',
   },
   {
     vraag: 'Is het adres geschikt voor KVK-inschrijving?',
@@ -69,7 +69,7 @@ const faqItems = [
   },
   {
     vraag: 'Wat kost een virtueel kantoor bij de Basis?',
-    antwoord: 'Post ophalen kost €49 per maand — je haalt zelf je post op tijdens openingstijden. Inscannen & doormailen kost €69 per maand — wij scannen je post in en sturen hem direct naar je e-mail. Beide opties hebben een minimumlooptijd van 1 jaar, daarna per kwartaal opzegbaar. Betaling gaat per kwartaal vooruit.',
+    antwoord: 'Post ophalen kost €49 per maand. Je haalt zelf je post op tijdens openingstijden. Inscannen & doormailen kost €69 per maand. Wij scannen je post in en sturen hem direct naar je e-mail. Beide opties hebben een minimumlooptijd van 1 jaar, daarna per kwartaal opzegbaar. Betaling gaat per kwartaal vooruit.',
   },
   {
     vraag: 'Kan ik ook de vergaderruimte gebruiken als virtueel kantoor huurder?',
@@ -105,7 +105,7 @@ export default function VirtueelKantoorPage() {
             Al vanaf <strong>€49 per maand</strong>.
           </p>
           <p className="text-muted mb-8">
-            Je bedrijf staat officieel ingeschreven op het adres van de Basis. Wij regelen je post —
+            Je bedrijf staat officieel ingeschreven op het adres van de Basis. Wij regelen je post en
             jij werkt waar je wilt.
           </p>
 
@@ -125,7 +125,7 @@ export default function VirtueelKantoorPage() {
       <section className="section-padding bg-surface">
         <div className="container-basis">
           <h2 className="text-2xl font-bold mb-2 text-center">Kies je plan</h2>
-          <p className="text-sm text-muted text-center mb-8">Minimaal 1 jaar, daarna per kwartaal opzegbaar — betaling per kwartaal vooruit.</p>
+          <p className="text-sm text-muted text-center mb-8">Minimaal 1 jaar, daarna per kwartaal opzegbaar. Betaling gaat per kwartaal vooruit.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {plannen.map((plan, i) => (
               <div
@@ -172,7 +172,7 @@ export default function VirtueelKantoorPage() {
           <div className="mt-10 p-6 bg-surface rounded-card">
             <h3 className="font-bold mb-2">Binnen één werkdag actief</h3>
             <p className="text-sm text-muted">
-              Stuur ons je bedrijfsnaam, KVK-nummer en contactgegevens — je virtueel kantoor is
+              Stuur ons je bedrijfsnaam, KVK-nummer en contactgegevens. Je virtueel kantoor is dan
               dezelfde of volgende werkdag actief.
             </p>
           </div>

@@ -1,0 +1,323 @@
+'use client'
+
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Check, Loader2 } from 'lucide-react'
+import { reserveren as cfg } from '@/data/reserveren'
+
+type Bezet = { datum: string; van: number; tot: number }
+type Status = 'idle' | 'versturen' | 'klaar' | 'fout'
+
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
+const DAGEN_KORT = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo']
+const DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag']
+
+const isGeconfigureerd = !!cfg.apiUrl && !cfg.apiUrl.includes('PLACEHOLDER')
+const isDemo = !isGeconfigureerd && process.env.NODE_ENV === 'development'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`
+const uur = (h: number) => `${pad(h)}:00`
+const vandaagIso = () => {
+  const n = new Date()
+  return iso(n.getFullYear(), n.getMonth(), n.getDate())
+}
+const weekdag = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay()
+}
+const mooieDatum = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number)
+  return `${DAGEN[weekdag(s)]} ${d} ${MAANDEN[m - 1]}${y !== new Date().getFullYear() ? ' ' + y : ''}`
+}
+
+// Demo-opslag voor lokaal testen zolang de Apps Script-URL nog niet is ingevuld
+const demoKey = 'debasis-demo-boekingen'
+const demoLezen = (): Bezet[] => {
+  try { return JSON.parse(localStorage.getItem(demoKey) || '[]') } catch { return [] }
+}
+
+async function haalBezet(): Promise<Bezet[]> {
+  if (isDemo) return demoLezen()
+  const res = await fetch(cfg.apiUrl, { cache: 'no-store' })
+  const data = await res.json()
+  return data.ok ? data.bezet : []
+}
+
+async function verstuur(body: Record<string, unknown>): Promise<{ ok: boolean; fout?: string; code?: string }> {
+  if (isDemo) {
+    await new Promise(r => setTimeout(r, 600))
+    const lijst = demoLezen()
+    const van = body.van as number
+    const tot = van + (body.uren as number)
+    if (lijst.some(b => b.datum === body.datum && van < b.tot && tot > b.van)) return { ok: false, fout: 'Dit tijdslot is net gereserveerd.', code: 'bezet' }
+    localStorage.setItem(demoKey, JSON.stringify([...lijst, { datum: body.datum, van, tot }]))
+    return { ok: true }
+  }
+  // text/plain voorkomt een CORS-preflight richting Google Apps Script
+  const res = await fetch(cfg.apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body),
+  })
+  return res.json()
+}
+
+export default function BookingCalendar() {
+  const startMaand = useMemo(() => {
+    const vandaag = vandaagIso()
+    const basis = vandaag > cfg.vanaf ? vandaag : cfg.vanaf
+    const [y, m] = basis.split('-').map(Number)
+    return { y, m: m - 1 }
+  }, [])
+
+  const [maand, setMaand] = useState(startMaand)
+  const [bezet, setBezet] = useState<Bezet[]>([])
+  const [laden, setLaden] = useState(true)
+  const [datum, setDatum] = useState<string | null>(null)
+  const [uren, setUren] = useState<number>(cfg.duurOpties[0])
+  const [van, setVan] = useState<number | null>(null)
+  const [status, setStatus] = useState<Status>('idle')
+  const [melding, setMelding] = useState('')
+
+  const laadBezet = () => {
+    setLaden(true)
+    haalBezet().then(setBezet).catch(() => setBezet([])).finally(() => setLaden(false))
+  }
+  const tijdRef = useRef<HTMLDivElement>(null)
+  const kaartRef = useRef<HTMLDivElement>(null)
+  const [gemount, setGemount] = useState(false)
+  useEffect(() => { setGemount(true); laadBezet() }, [])
+
+  const vandaag = vandaagIso()
+  const nuUur = new Date().getHours()
+
+  const vrijeStarts = (d: string, duur: number) => {
+    const starts: number[] = []
+    for (let h = cfg.beginUur; h + duur <= cfg.eindUur; h++) {
+      if (d === vandaag && h <= nuUur) continue
+      const botst = bezet.some(b => b.datum === d && h < b.tot && h + duur > b.van)
+      if (!botst) starts.push(h)
+    }
+    return starts
+  }
+
+  const dagOpen = (d: string) =>
+    d >= cfg.vanaf && d <= cfg.tot && d >= vandaag &&
+    cfg.dagen.includes(weekdag(d)) && !cfg.gesloten.includes(d)
+
+  // Kalenderraster (maandag eerst)
+  const cellen = useMemo(() => {
+    const eerste = new Date(maand.y, maand.m, 1)
+    const offset = (eerste.getDay() + 6) % 7
+    const aantal = new Date(maand.y, maand.m + 1, 0).getDate()
+    const lijst: (string | null)[] = Array(offset).fill(null)
+    for (let d = 1; d <= aantal; d++) lijst.push(iso(maand.y, maand.m, d))
+    return lijst
+  }, [maand])
+
+  const maandIso = (y: number, m: number) => iso(y, m, 1).slice(0, 7)
+  const kanTerug = maandIso(maand.y, maand.m) > cfg.vanaf.slice(0, 7) && maandIso(maand.y, maand.m) > vandaag.slice(0, 7)
+  const kanVerder = maandIso(maand.y, maand.m) < cfg.tot.slice(0, 7)
+  const wissel = (stap: number) => {
+    const n = new Date(maand.y, maand.m + stap, 1)
+    setMaand({ y: n.getFullYear(), m: n.getMonth() })
+  }
+
+  const kiesDatum = (d: string) => {
+    setDatum(d); setVan(null); setMelding(''); setStatus('idle')
+    // Op mobiel staan de tijden onder de kalender: er even naartoe scrollen
+    if (window.innerWidth < 768) setTimeout(() => tijdRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+  }
+  const kiesUren = (u: number) => {
+    setUren(u)
+    if (van !== null && datum && !vrijeStarts(datum, u).includes(van)) setVan(null)
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!datum || van === null) return
+    const f = new FormData(e.currentTarget)
+    setStatus('versturen')
+    setMelding('')
+    try {
+      const r = await verstuur({
+        datum, van, uren,
+        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'),
+      })
+      if (r.ok) {
+        setStatus('klaar')
+        laadBezet()
+        setTimeout(() => kaartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
+      } else {
+        setStatus('fout')
+        setMelding(r.fout || 'Er ging iets mis.')
+        if (r.code === 'bezet') { setVan(null); laadBezet() }
+      }
+    } catch {
+      setStatus('fout')
+      setMelding('Geen verbinding. Probeer het opnieuw of bel (+31) 58 203 00 88.')
+    }
+  }
+
+  // Datums hangen af van 'vandaag' in de browser: pas na mount renderen (statische export)
+  if (!gemount) {
+    return <div className="bg-white rounded-card shadow-card max-w-4xl mx-auto h-[420px] flex items-center justify-center"><Loader2 className="animate-spin text-muted" size={20} /></div>
+  }
+
+  if (status === 'klaar' && datum && van !== null) {
+    return (
+      <div ref={kaartRef} className="bg-white rounded-card shadow-card p-8 md:p-12 text-center max-w-xl mx-auto scroll-mt-24">
+        <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-5">
+          <Check size={28} strokeWidth={3} />
+        </div>
+        <h3 className="text-2xl font-bold mb-2">Gereserveerd!</h3>
+        <p className="text-muted mb-1">
+          {mooieDatum(datum)}, {uur(van)} tot {uur(van + uren)} uur
+        </p>
+        <p className="text-muted text-sm mb-8">Je ontvangt een bevestiging per e-mail.</p>
+        <button
+          type="button"
+          onClick={() => { setStatus('idle'); setVan(null); setDatum(null) }}
+          className="text-sm font-medium underline underline-offset-4"
+        >
+          Nog een reservering maken
+        </button>
+      </div>
+    )
+  }
+
+  const starts = datum ? vrijeStarts(datum, uren) : []
+
+  return (
+    <div className="bg-white rounded-card shadow-card overflow-hidden max-w-4xl mx-auto">
+      {cfg.gratis && (
+        <div className="bg-primary text-black text-sm font-medium text-center px-4 py-2.5">
+          {cfg.actieTekst}. Reserveer 1 of 2 uur, zonder kosten.
+        </div>
+      )}
+
+      <div className="grid md:grid-cols-[1.1fr_1fr]">
+        {/* Stap 1: datum */}
+        <div className="p-5 md:p-8 md:border-r border-black/5">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted mb-4">1. Kies een dag</p>
+          <div className="flex items-center justify-between mb-4">
+            <button
+              type="button" onClick={() => wissel(-1)} disabled={!kanTerug}
+              aria-label="Vorige maand"
+              className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface disabled:opacity-25 disabled:hover:bg-transparent"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <p className="font-bold capitalize">{MAANDEN[maand.m]} {maand.y}</p>
+            <button
+              type="button" onClick={() => wissel(1)} disabled={!kanVerder}
+              aria-label="Volgende maand"
+              className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface disabled:opacity-25 disabled:hover:bg-transparent"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted mb-1">
+            {DAGEN_KORT.map(d => <div key={d} className="py-1">{d}</div>)}
+          </div>
+          <div className="grid grid-cols-7 gap-1">
+            {cellen.map((d, i) => {
+              if (!d) return <div key={`leeg-${i}`} />
+              const open = dagOpen(d)
+              const vol = open && !laden && vrijeStarts(d, cfg.duurOpties[0]).length === 0
+              const kiesbaar = open && !vol
+              const actief = d === datum
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  disabled={!kiesbaar}
+                  onClick={() => kiesDatum(d)}
+                  aria-pressed={actief}
+                  aria-label={mooieDatum(d)}
+                  className={[
+                    'aspect-square rounded-btn text-sm transition-colors',
+                    actief ? 'bg-black text-white font-bold'
+                      : kiesbaar ? 'bg-surface hover:bg-primary font-medium'
+                      : 'text-black/20 cursor-default',
+                    vol ? 'line-through' : '',
+                  ].join(' ')}
+                >
+                  {Number(d.slice(8))}
+                </button>
+              )
+            })}
+          </div>
+          <p className="text-xs text-muted mt-4">Maandag t/m vrijdag, van {uur(cfg.beginUur)} tot {uur(cfg.eindUur)} uur.</p>
+        </div>
+
+        {/* Stap 2 + 3: tijd en gegevens */}
+        <div ref={tijdRef} className="p-5 md:p-8 bg-surface/50 border-t md:border-t-0 border-black/5 scroll-mt-24">
+          {!datum ? (
+            <div className="h-full min-h-40 flex items-center justify-center text-center text-sm text-muted">
+              {laden ? <Loader2 className="animate-spin" size={20} /> : 'Kies links een dag om de vrije tijden te zien.'}
+            </div>
+          ) : (
+            <>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted mb-1">2. Kies een tijd</p>
+              <p className="font-bold mb-4 first-letter:uppercase">{mooieDatum(datum)}</p>
+
+              <div className="inline-flex bg-white rounded-btn p-1 mb-4 border border-black/5" role="group" aria-label="Duur">
+                {cfg.duurOpties.map(u => (
+                  <button
+                    key={u} type="button" onClick={() => kiesUren(u)} aria-pressed={uren === u}
+                    className={`px-4 py-1.5 rounded-[7px] text-sm font-medium transition-colors ${uren === u ? 'bg-black text-white' : 'hover:bg-surface'}`}
+                  >
+                    {u} uur
+                  </button>
+                ))}
+              </div>
+
+              {starts.length === 0 ? (
+                <p className="text-sm text-muted mb-4">Geen vrije tijden voor {uren} uur op deze dag.</p>
+              ) : (
+                <div className="grid grid-cols-3 gap-2 mb-6">
+                  {starts.map(h => (
+                    <button
+                      key={h} type="button" onClick={() => { setVan(h); setMelding('') }} aria-pressed={van === h}
+                      className={`py-2 rounded-btn text-sm font-medium border transition-colors ${van === h ? 'bg-primary border-primary' : 'bg-white border-black/10 hover:border-black'}`}
+                    >
+                      {uur(h)}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {van !== null && (
+                <form onSubmit={onSubmit} className="space-y-3">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted">3. Jouw gegevens</p>
+                  <input name="naam" required autoComplete="name" placeholder="Naam" aria-label="Naam"
+                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                  <input name="bedrijf" required autoComplete="organization" placeholder="Bedrijfsnaam" aria-label="Bedrijfsnaam"
+                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                  <input name="email" type="email" required autoComplete="email" placeholder="E-mailadres" aria-label="E-mailadres"
+                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                  <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+                  {melding && <p className="text-sm text-red-600">{melding}</p>}
+
+                  <button
+                    type="submit" disabled={status === 'versturen'}
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary rounded-btn font-medium text-sm hover:bg-primary-hover transition-colors disabled:opacity-60"
+                  >
+                    {status === 'versturen' && <Loader2 size={16} className="animate-spin" />}
+                    Reserveer {uur(van)} tot {uur(van + uren)}{cfg.gratis ? ', gratis' : ''}
+                  </button>
+                </form>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+      {isDemo && (
+        <p className="text-[11px] text-center text-muted py-2 border-t border-black/5">Demo-modus: reserveringen worden alleen lokaal opgeslagen tot de Apps Script-URL is ingevuld.</p>
+      )}
+    </div>
+  )
+}

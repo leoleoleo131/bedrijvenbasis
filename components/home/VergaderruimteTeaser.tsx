@@ -23,10 +23,10 @@ export default function VergaderruimteTeaser() {
         </div>
         <div>
           <div className="w-1 h-12 bg-primary mb-6" />
-          <h2 className="text-3xl font-bold mb-4">Vergaderruimte huren in Leeuwarden</h2>
+          <h2 className="text-3xl font-bold mb-4">Zoek je een vergaderruimte in Leeuwarden?</h2>
           <p className="text-muted mb-6">
-            Moderne vergaderruimte van 35m² — volledig uitgerust voor hybride vergaderen.
-            Per dagdeel of hele dag te reserveren.
+            Moderne vergaderruimte van 35m², volledig uitgerust voor hybride vergaderen.
+            Per uur online te reserveren. In december, januari en februari gratis voor 1 of 2 uur.
           </p>
           <ul className="space-y-3 mb-8">
             {specs.map(({ icon: Icon, text }) => (

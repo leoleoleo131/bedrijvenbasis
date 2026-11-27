@@ -9,7 +9,7 @@ author: "Bedrijfsverzamelgebouw de Basis"
 
 # All-inclusive kantoorruimte: waarom de Basis geen naheffingen kent
 
-Je zoekt kantoorruimte in Leeuwarden. De prijs ziet er redelijk uit—€300 per maand. Maar dan beginnen de 'kleine' toeslagen. Servicebijdrage €50. Energiekosten €35. Schoonmaakbijdrage €25. Wifi per maand €30. Parkeren apart €40.
+Je zoekt kantoorruimte in Leeuwarden. De prijs ziet er redelijk uit: €300 per maand. Maar dan beginnen de 'kleine' toeslagen. Servicebijdrage €50. Energiekosten €35. Schoonmaakbijdrage €25. Wifi per maand €30. Parkeren apart €40.
 
 Plotseling betaal je €480 voor kantoor dat nominaal €300 kostte.
 
@@ -33,7 +33,7 @@ Veel bedrijfsverzamelgebouwen werken zo. Ze adverteren een lage huurprijs, maar 
 
 **Waarborg en administratiekosten.** Incidenteel, maar soms ook per maand.
 
-Dit voelt niet als huren—het voelt als de hele tijd betaald worden voor dingen die je niet expliciet vraagt.
+Dit voelt niet als huren. Het voelt als de hele tijd betaald worden voor dingen die je niet expliciet vraagt.
 
 ## Waarom de Basis anders is: echt all-inclusive
 
@@ -88,7 +88,7 @@ Je bespaard €105 per maand. Dat is €1.260 per jaar. Voor veel starters is da
 
 Of je nu in Leeuwarden kantoor zoekt of een beetje verder (Stiens, Burgum, Drachten, Heerenveen, Sneek), dezelfde logica geldt. Transparantie en echte all-inclusive prijzen zijn overal waardevol.
 
-De Basis zit ideaal in Mr. P.J. Troelstraweg 149 in Leeuwarden—goed bereikbaar vanuit heel Friesland. En dezelfde eerlijkheid geldt voor iedereen.
+De Basis zit ideaal in Mr. P.J. Troelstraweg 149 in Leeuwarden, goed bereikbaar vanuit heel Friesland. En dezelfde eerlijkheid geldt voor iedereen.
 
 ## Geen verborgen clausules
 
@@ -103,11 +103,11 @@ Dit is hoe kantoor huren hoort te werken.
 
 ## Wat zeggen huurders zelf?
 
-"Ik had geen idee hoeveel ik bij mijn vorige plaats betaalde totaal. Bij de Basis betaal ik één bedrag en dat is het. Veel goedkoper en veel minder stress." — Erik, ZZP'er
+"Ik had geen idee hoeveel ik bij mijn vorige plaats betaalde totaal. Bij de Basis betaal ik één bedrag en dat is het. Veel goedkoper en veel minder stress." (Erik, ZZP'er)
 
-"Als starter kon ik niet met onverwachte kosten omgaan. Hier weet ik precies waar ik aan toe ben. Heel fijn." — Sarah, starter
+"Als starter kon ik niet met onverwachte kosten omgaan. Hier weet ik precies waar ik aan toe ben. Heel fijn." (Sarah, starter)
 
-"Wij gebruiken de kantoorruimte en de vergaderruimten. Alles inbegrepen. Zonder verrassingen." — Tom, small business eigenaar
+"Wij gebruiken de kantoorruimte en de vergaderruimten. Alles inbegrepen. Zonder verrassingen." (Tom, small business eigenaar)
 
 ## De kleine bedrijven van de Basis
 
@@ -133,13 +133,13 @@ Je bent waarschijnlijk geschikt voor de Basis als je:
 ## Veelgestelde vragen
 
 **Zitten er echt helemaal geen extra kosten in het all-inclusive pakket?**
-Nee. Huur, internet, parkeren, schoonmaak, water, electra, receptie, 24/7 toegang—alles. Geen aparte rekeningen. Geen verrassing taks. De enige bijdrage is je maandelijkse huurbedrag. Dat is het.
+Nee. Huur, internet, parkeren, schoonmaak, water, electra, receptie, 24/7 toegang: alles. Geen aparte rekeningen. Geen verrassing taks. De enige bijdrage is je maandelijkse huurbedrag. Dat is het.
 
 **Hoe zit het met indexatie? Gaan de prijzen elk jaar omhoog?**
 Nee. Je betaalt maandelijks en kunt je contract beëindigen met één maand opzegging. Geen lange bindingen. Geen verplichte indexatie contracten. Je hebt volledige controle.
 
 **Wat gebeurt er als ik extra faciliteiten nodig heb, zoals een extra vergaderruimte?**
-Je hebt gratis gebruik van onze vergaderruimten (tot 2x per maand). Wil je meer? Dan rekenen we gelijk en eerlijk—geen verborgen kosten. Je weet vooraf precies wat het kost.
+Je hebt gratis gebruik van onze vergaderruimten (tot 2x per maand). Wil je meer? Dan rekenen we gelijk en eerlijk, zonder verborgen kosten. Je weet vooraf precies wat het kost.
 
 ---
 

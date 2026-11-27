@@ -53,7 +53,7 @@ Twee consultants op kantoor realiseerden dat hun expertise goed samen past. Ze s
 Het gebeurt niet in strakke netwerk-meetings. Het gebeurt in de koffiekeuken. "Hoe gaat het?" "Moeizaam, jij?" "Ja, heb je dit probleem ooit gehad?" Simpele gesprekken leiden tot ideeën.
 
 **Doelgericht.**
-Niet iedereen wint van netwerken. Maar ondernemers die open staan voor samenwerking, kennisdeling en hulp—die profiteren enorm.
+Niet iedereen wint van netwerken. Maar ondernemers die open staan voor samenwerking, kennisdeling en hulp, die profiteren enorm.
 
 **Geen dwang.**
 Je bent niet verplicht met iedereen op kantoor om te gaan. Maar mogelijkheden zijn er. Je deur staat open. Je collega's zijn toegankelijk.
@@ -71,7 +71,7 @@ Iedereen op de Basis is ondernemer. Iedereen begrijpt wat het betekent: risico n
 
 **Handel.** Kleinere handel, import-export. Ze delen logistiek-kennis en leveranciers.
 
-**Gemengd.** En veel gemengd. Deze diversiteit is kracht—je leert van dingen buiten je vak.
+**Gemengd.** En veel gemengd. Deze diversiteit is kracht, want je leert van dingen buiten je vak.
 
 ## Voor specifieke Friese ondernemers
 
@@ -132,7 +132,7 @@ Nee. Zelfs met dag kantoor (2-3 dagen per week) of virtueel kantoor kom je mense
 Heel informeel. Het voelt niet als "business networking event" met naam badges. Het is gewoon: je bent op kantoor, je ziet collega's, je praat. Dit informele aspect maakt het echt en waardevol.
 
 **Hoe zit het met concurrentie? Willen bedrijven in dezelfde branche niet samenwerken?**
-Interessant: veel zien voordeel in samenwerking. Copywriter werkt niet tegen copywriter—ze verwijzen beide door als ze druk hebben. Designers idem. Kennis delen kostte minder dan het oplevert.
+Interessant: veel zien voordeel in samenwerking. Copywriter werkt niet tegen copywriter. Ze verwijzen beide door als ze druk hebben. Designers idem. Kennis delen kostte minder dan het oplevert.
 
 ---
 

@@ -22,14 +22,14 @@ export default function FotoGrid() {
   return (
     <section className="section-padding bg-white">
       <div className="container-basis">
-        <h2 className="text-2xl font-bold mb-2 text-center">Een kijkje op de Basis</h2>
-        <p className="text-sm text-muted text-center mb-8">Van buiten tot binnen — zo ziet de Basis eruit</p>
+        <h2 className="text-2xl font-bold mb-2 text-center">Hoe ziet de Basis er vanbinnen uit?</h2>
+        <p className="text-sm text-muted text-center mb-8">Van buiten tot binnen: zo ziet de Basis eruit</p>
 
         <div
           className="grid grid-cols-2 md:grid-cols-4 gap-3"
           style={{ gridAutoRows: '160px' }}
         >
-          {/* grid1 — groot, linksboven */}
+          {/* grid1: groot, linksboven */}
           <div className="col-span-2 row-span-2 relative rounded-card overflow-hidden">
             <Image
               src={fotos[0].src}
@@ -39,7 +39,7 @@ export default function FotoGrid() {
             />
           </div>
 
-          {/* grid3 t/m grid8 — 6 kleine cellen (auto-fill rechts en linksonder) */}
+          {/* grid3 t/m grid8: 6 kleine cellen (auto-fill rechts en linksonder) */}
           {fotos.slice(1, 7).map((foto, i) => (
             <div key={i} className="relative rounded-card overflow-hidden">
               <Image
@@ -51,7 +51,7 @@ export default function FotoGrid() {
             </div>
           ))}
 
-          {/* grid2 — groot, rechtsonder */}
+          {/* grid2: groot, rechtsonder */}
           <div className="col-span-2 row-span-2 relative rounded-card overflow-hidden">
             <Image
               src={fotos[7].src}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import ContactCta from '@/components/home/ContactCta'
 import Faq from '@/components/ui/Faq'
-import CalBooking from '@/components/ui/CalBooking'
+import BookingCalendar from '@/components/ui/BookingCalendar'
 
 export const metadata: Metadata = {
   title: 'Vergaderruimte huren Leeuwarden | 35m², hybride, catering',
@@ -14,7 +14,7 @@ const faciliteiten = [
   '35m² vergaderruimte',
   'LCD scherm met HDMI & VGA',
   'Hybride vergaderingscamera',
-  'Koffie, thee en water inbegrepen — self service',
+  'Koffie, thee en water inbegrepen (self service)',
   'Catering op aanvraag',
   'Gratis parkeren + laadpalen aanwezig',
   'Compatibel met Teams, Zoom en Google Meet',
@@ -31,11 +31,15 @@ const faqItems = [
   },
   {
     vraag: 'Kan ik catering bestellen voor mijn vergadering?',
-    antwoord: 'Koffie, thee en water zijn standaard inbegrepen bij elke reservering — self service, zodat je altijd wat bij de hand hebt. Voor uitgebreidere catering neemt u bij reservering contact met ons op.',
+    antwoord: 'Koffie, thee en water zijn standaard inbegrepen bij elke reservering. Het is self service, zodat je altijd wat bij de hand hebt. Voor uitgebreidere catering neemt u bij reservering contact met ons op.',
   },
   {
     vraag: 'Hoe reserveer ik de vergaderruimte?',
-    antwoord: 'Reserveren gaat eenvoudig via het boekingsvenster bovenaan deze pagina. Kies een datum, dagdeel en vul je gegevens in — je ontvangt direct een bevestiging. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
+    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1 of 2 uur) en vul je naam, bedrijfsnaam en e-mailadres in. Je ontvangt direct een bevestiging per e-mail. In december, januari en februari is reserveren gratis. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
+  },
+  {
+    vraag: 'Is de vergaderruimte echt gratis in december, januari en februari?',
+    antwoord: 'Ja. Van 1 december tot en met 28 februari kun je de vergaderruimte gratis reserveren voor 1 of 2 uur, op werkdagen tussen 9:00 en 17:00. Je zit nergens aan vast. Kun je toch niet? Laat het even weten, dan geven we het tijdslot weer vrij.',
   },
   {
     vraag: 'Is er gratis parkeren bij de vergaderruimte?',
@@ -43,7 +47,7 @@ const faqItems = [
   },
   {
     vraag: 'Waar vind ik de vergaderruimte in het gebouw?',
-    antwoord: 'Loop na binnenkomst door de hoofdingang de lange gang in. Aan het einde kom je bij de grote kantine — de vergaderruimte bevindt zich direct aan je rechterhand.',
+    antwoord: 'Loop na binnenkomst door de hoofdingang de lange gang in. Aan het einde kom je bij de grote kantine. De vergaderruimte bevindt zich direct aan je rechterhand.',
   },
 ]
 
@@ -77,7 +81,7 @@ export default function VergaderruimtePage() {
               Vergaderruimte huren in Leeuwarden
             </h1>
             <p className="text-white/80 mt-2 text-sm md:text-base">
-              35m² — tot 16 personen — hybride vergaderen — gratis parkeren
+              35m², tot 16 personen, hybride vergaderen en gratis parkeren
             </p>
           </div>
         </div>
@@ -89,7 +93,7 @@ export default function VergaderruimtePage() {
           <div>
             <h2 className="text-2xl font-bold mb-4">Over de vergaderruimte</h2>
             <p className="text-muted mb-6">
-              Een moderne vergaderruimte van 35m² — volledig ingericht voor professionele vergaderingen,
+              Een moderne vergaderruimte van 35m², volledig ingericht voor professionele vergaderingen,
               trainingen en workshops. Geschikt voor groepen tot 16 personen, met alle faciliteiten
               voor hybride samenwerken.
             </p>
@@ -124,7 +128,7 @@ export default function VergaderruimtePage() {
         <div className="container-basis">
           <h2 className="text-2xl font-bold mb-2 text-center">Reserveer de vergaderruimte</h2>
           <p className="text-sm text-muted text-center mb-2">
-            Kies een dagdeel en boek direct online.
+            Kies een dag en tijd, vul drie velden in en klaar. In december, januari en februari gratis.
           </p>
           <p className="text-sm text-center bg-white border border-black/10 rounded-card px-4 py-3 max-w-xl mx-auto">
             <strong>Huurder van de Basis?</strong> De 50% huurderkorting wordt verrekend op de factuur.
@@ -132,7 +136,7 @@ export default function VergaderruimtePage() {
           <p className="text-sm text-center text-muted mb-8 max-w-xl mx-auto mt-2">
             Prijzen zijn excl. btw.
           </p>
-          <CalBooking />
+          <BookingCalendar />
         </div>
       </section>
 

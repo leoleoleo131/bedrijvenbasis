@@ -36,7 +36,7 @@ export default function Testimonials() {
     <section className="section-padding bg-white">
       <div className="container-basis">
         <h2 className="text-2xl md:text-3xl font-bold mb-2 text-center">
-          Wat huurders zeggen
+          Wat vinden huurders van de Basis?
         </h2>
         <p className="text-muted text-sm text-center mb-10">
           Echte ervaringen van ondernemers die bij de Basis werken

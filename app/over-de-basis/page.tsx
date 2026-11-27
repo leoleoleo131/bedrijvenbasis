@@ -46,7 +46,7 @@ const onderscheid = [
   },
   {
     titel: 'Echt all-in-één',
-    tekst: 'WiFi, energie (stroom + verwarming), gemeentelijke heffingen, schoonmaak van alle algemene ruimtes en toiletten, servicekosten en beheer — alles inbegrepen. Geen verrassingen, geen extra facturen.',
+    tekst: 'WiFi, energie (stroom + verwarming), gemeentelijke heffingen, schoonmaak van alle algemene ruimtes en toiletten, servicekosten en beheer: alles inbegrepen. Geen verrassingen, geen extra facturen.',
   },
   {
     titel: 'Modern en duurzaam',
@@ -58,7 +58,7 @@ const onderscheid = [
   },
   {
     titel: 'Alles onder één dak',
-    tekst: 'Kantoorruimte, vergaderruimte en virtueel kantoor — allemaal op één locatie, precies wat je nodig hebt.',
+    tekst: 'Kantoorruimte, vergaderruimte en virtueel kantoor, allemaal op één locatie, precies wat je nodig hebt.',
   },
   {
     titel: 'Goed bereikbaar',
@@ -97,7 +97,7 @@ export default function OverDeBasisPage() {
             flexibiliteit en community bedrijven laten groeien.
           </p>
           <p className="text-muted mb-10">
-            Startups tot gevestigde bedrijven — iedereen verdient een plek waar ze zich thuis voelen.
+            Van startups tot gevestigde bedrijven: iedereen verdient een plek waar ze zich thuis voelen.
           </p>
 
           <h2 className="text-2xl font-bold mb-4">Onze visie</h2>
@@ -188,7 +188,7 @@ export default function OverDeBasisPage() {
       <section className="section-padding bg-white">
         <div className="container-basis">
           <h2 className="text-2xl font-bold mb-2 text-center">Hoe vind je ons?</h2>
-          <p className="text-sm text-muted text-center mb-8">Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden — vlakbij de A31</p>
+          <p className="text-sm text-muted text-center mb-8">Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden, vlakbij de A31</p>
           <div className="rounded-card overflow-hidden shadow-card">
             <iframe
               src="https://maps.google.com/maps?q=Mr.+P.J.+Troelstraweg+149,+8919+AA+Leeuwarden,+Nederland&hl=nl&z=16&output=embed"

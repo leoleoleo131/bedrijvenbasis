@@ -22,7 +22,7 @@ const faqItems = [
   },
   {
     vraag: 'Kan ik de kantoorruimte maandelijks opzeggen?',
-    antwoord: 'Ja. Met ons flexibele contract ben je al vanaf de eerste maand opzegbaar — met een opzegtermijn van 3 maanden. Hiervoor betaal je een toeslag van 15% op de maandprijs. Wil je liever zekerheid? Met een standaard jaarcontract betaal je de laagste prijs zonder toeslag.',
+    antwoord: 'Ja. Met ons flexibele contract ben je al vanaf de eerste maand opzegbaar, met een opzegtermijn van 3 maanden. Hiervoor betaal je een toeslag van 15% op de maandprijs. Wil je liever zekerheid? Met een standaard jaarcontract betaal je de laagste prijs zonder toeslag.',
   },
   {
     vraag: 'Zijn parkeerplaatsen gratis?',
@@ -34,11 +34,11 @@ const faqItems = [
   },
   {
     vraag: 'Waar ligt de Basis precies?',
-    antwoord: 'Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden — vlakbij het centrum, uitstekend bereikbaar via de A31. Goed te bereiken vanuit Drachten, Sneek, Harlingen en de rest van Friesland.',
+    antwoord: 'Mr. P.J. Troelstraweg 149, 8919AA Leeuwarden. Vlakbij het centrum en uitstekend bereikbaar via de A31. Goed te bereiken vanuit Drachten, Sneek, Harlingen en de rest van Friesland.',
   },
   {
     vraag: 'Hoeveel bedrijven zitten er op de Basis?',
-    antwoord: 'Meer dan 25 bedrijven zijn gevestigd op de Basis — van IT-bedrijven, consultants en coaches tot marketingbureaus en ZZP\'ers uit heel Friesland.',
+    antwoord: 'Meer dan 25 bedrijven zijn gevestigd op de Basis: van IT-bedrijven, consultants en coaches tot marketingbureaus en ZZP\'ers uit heel Friesland.',
   },
 ]
 

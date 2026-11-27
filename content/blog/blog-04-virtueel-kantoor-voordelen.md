@@ -63,7 +63,7 @@ Soms bel je klant je kantoor. Eigenlijk is er niemand thuis. Met een virtueel ka
 
 Dit voelt veel professioneler dan voicemail of het antwoordapparaat thuis.
 
-De receptionist kan ook boodschappen aannemen, je terugbellen coördineren, of zeggen dat je in vergadering zit (wat waar is—je zit met klanten op kantoor).
+De receptionist kan ook boodschappen aannemen, je terugbellen coördineren, of zeggen dat je in vergadering zit (wat waar is, want je zit met klanten op kantoor).
 
 ## Voordeel 5: Privacy en veiligheid
 
@@ -109,7 +109,7 @@ Later, als je groeit, kan je altijd upgraden naar een half kantoor of vol kantoo
 
 **Consultants.** Je ontmoet klanten meestal bij hen op kantoor of via Zoom. Je hoeft niet dag in dag uit op kantoor. Maar je hebt wel een adres nodig.
 
-**Freelancers.** Copywriting, design, programmering—je kunt van overal werken. Maar klanten willen een serieus adres zien.
+**Freelancers.** Copywriting, design, programmering: je kunt van overal werken. Maar klanten willen een serieus adres zien.
 
 **Starters en net-geregistreerden.** Je hebt net je zaak geregistreerd. Je bent nog klein. Kantoor is te duur. Virtueel kantoor is perfect.
 
@@ -147,7 +147,7 @@ De Basis biedt alles. Je start klein, en groeit mee.
 
 ## Voor bedrijven in heel Friesland
 
-Of je nu in Leeuwarden bent, Stiens, Burgum, Drachten, Heerenveen of Sneek—je kan een virtueel kantoor hebben in Leeuwarden. Ideaal voor ondernemers die overal kunnen werken maar een professioneel Frieslands adres willen.
+Of je nu in Leeuwarden bent, Stiens, Burgum, Drachten, Heerenveen of Sneek, je kan een virtueel kantoor hebben in Leeuwarden. Ideaal voor ondernemers die overal kunnen werken maar een professioneel Frieslands adres willen.
 
 ## Volgende stap
 

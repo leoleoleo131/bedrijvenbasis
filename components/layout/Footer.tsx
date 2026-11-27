@@ -42,7 +42,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10 py-4">
         <p className="container-basis text-xs text-muted">
-          © {new Date().getFullYear()} Bedrijfsverzamelgebouw de Basis — Leeuwarden
+          © {new Date().getFullYear()} Bedrijfsverzamelgebouw de Basis, Leeuwarden
         </p>
       </div>
     </footer>

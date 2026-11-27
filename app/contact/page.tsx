@@ -57,7 +57,7 @@ export default function ContactPage() {
 
                 <div>
                   <p className="font-medium mb-1">Openingstijden</p>
-                  <p className="text-muted">Maandag – vrijdag: 08:00 – 17:00</p>
+                  <p className="text-muted">Maandag t/m vrijdag: 08:00 tot 17:00</p>
                 </div>
               </div>
             </div>

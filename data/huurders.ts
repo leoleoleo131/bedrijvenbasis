@@ -14,7 +14,7 @@ export const huurders: Huurder[] = [
   { naam: 'Imazzo',    logo: '/images/logos/logo-imazzo.webp',        actief: true },
   { naam: 'PFS',       logo: '/images/logos/logo-pfs.webp',           actief: true },
   { naam: 'Zesay',     logo: '/images/logos/logo-zesay.webp',         actief: true },
-  // Namen nog onbekend — pas aan zodra je ze herkent
+  // Namen nog onbekend, pas aan zodra je ze herkent
   { naam: '?',         logo: '/images/logos/logo-a.webp',             actief: true },
   { naam: '?',         logo: '/images/logos/logo-b.webp',             actief: true },
   { naam: '?',         logo: '/images/logos/logo-c.webp',             actief: true },

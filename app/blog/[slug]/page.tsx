@@ -21,7 +21,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   if (!post) notFound()
 
   // BlogPosting-schema: zo herkennen Google en AI-zoekers dit als artikel
-  // met datum, auteur en uitgever — niet als losse pagina.
+  // met datum, auteur en uitgever, niet als losse pagina.
   const blogPostingJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',

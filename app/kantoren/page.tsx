@@ -31,7 +31,7 @@ const kantoorfotoGrid = [
 const faqItems = [
   {
     vraag: 'Wat kost kantoorruimte huren in Leeuwarden?',
-    antwoord: 'Bij de Basis huur je een all-inclusive kantoor vanaf €295 per maand. Kleine units (7–8 m²) kosten €295/mnd, middelgrote units (12–16 m²) €355–€375/mnd en grote units (50–60 m²) voor teams €750–€825/mnd. Alle kosten zijn inbegrepen — geen extra servicekosten.',
+    antwoord: 'Bij de Basis huur je een all-inclusive kantoor vanaf €295 per maand. Kleine units (7–8 m²) kosten €295/mnd, middelgrote units (12–16 m²) €355–€375/mnd en grote units (50–60 m²) voor teams €750–€825/mnd. Alle kosten zijn inbegrepen, dus geen extra servicekosten.',
   },
   {
     vraag: 'Welke maten kantoorruimtes zijn er beschikbaar?',
@@ -39,7 +39,7 @@ const faqItems = [
   },
   {
     vraag: 'Kan ik een kantoor maandelijks opzeggen?',
-    antwoord: 'Dat kan met een flexibel contract. Je betaalt dan een toeslag van 15% op de kale huurprijs, maar je kunt al vanaf de eerste maand opzeggen — met een opzegtermijn van drie maanden. Ideaal als je net start, snel wil groeien of gewoon flexibel wil blijven. Liever zekerheid? Dan kiezen veel huurders voor een jaarcontract, wat bij grotere units of meerdere units ook gebruikelijk is. We kijken altijd samen wat het beste bij jou past.',
+    antwoord: 'Dat kan met een flexibel contract. Je betaalt dan een toeslag van 15% op de kale huurprijs, maar je kunt al vanaf de eerste maand opzeggen, met een opzegtermijn van drie maanden. Ideaal als je net start, snel wil groeien of gewoon flexibel wil blijven. Liever zekerheid? Dan kiezen veel huurders voor een jaarcontract, wat bij grotere units of meerdere units ook gebruikelijk is. We kijken altijd samen wat het beste bij jou past.',
   },
   {
     vraag: 'Wat is er inbegrepen in de huurprijs?',
@@ -47,15 +47,15 @@ const faqItems = [
   },
   {
     vraag: 'Is het kantoor gemeubileerd te huren?',
-    antwoord: 'Meubilair is beschikbaar en kan worden besproken bij de bezichtiging. De units zijn al voorzien van mooie vloeren (PVC beton gietvloerlook of laminaat), strakke afwerking en LED-verlichting. Jij hoeft alleen je computer mee te nemen. Er is ook ruimte om zelf wat op te hangen of de wanden te sauzen — alles is bespreekbaar.',
+    antwoord: 'Meubilair is beschikbaar en kan worden besproken bij de bezichtiging. De units zijn al voorzien van mooie vloeren (PVC beton gietvloerlook of laminaat), strakke afwerking en LED-verlichting. Jij hoeft alleen je computer mee te nemen. Er is ook ruimte om zelf wat op te hangen of de wanden te sauzen. Alles is bespreekbaar.',
   },
   {
     vraag: 'Hoe snel kan ik intrekken?',
-    antwoord: 'Is de ruimte leeg? Dan kun je er direct in. We sturen het contract digitaal toe — vaak nog dezelfde dag — en zodra jij tekent kun je aan de slag. Zit er nog een huurder in? Dan is de verwachte beschikbaarheidsdatum te zien bij de betreffende unit hierboven.',
+    antwoord: 'Is de ruimte leeg? Dan kun je er direct in. We sturen het contract digitaal toe, vaak nog dezelfde dag, en zodra jij tekent kun je aan de slag. Zit er nog een huurder in? Dan is de verwachte beschikbaarheidsdatum te zien bij de betreffende unit hierboven.',
   },
   {
     vraag: 'Kan ik ook de vergaderruimte gebruiken als kantoorhuurder?',
-    antwoord: 'Jazeker! Als kantoorhuurder reserveer je de vergaderruimte (bedrijvenbasis.nl/vergaderruimte) gewoon via de website — en op de factuur krijg je automatisch 50% korting op de normale prijs. Super handig als je een klein kantoor hebt maar af en toe klanten wil ontvangen, een training wil organiseren of met je team wil vergaderen. Je combineert zo een betaalbare vaste werkplek met een professionele vergaderzaal wanneer je die nodig hebt.',
+    antwoord: 'Jazeker! Als kantoorhuurder reserveer je de vergaderruimte (bedrijvenbasis.nl/vergaderruimte) gewoon via de website en op de factuur krijg je automatisch 50% korting op de normale prijs. Super handig als je een klein kantoor hebt maar af en toe klanten wil ontvangen, een training wil organiseren of met je team wil vergaderen. Je combineert zo een betaalbare vaste werkplek met een professionele vergaderzaal wanneer je die nodig hebt.',
   },
 ]
 
@@ -79,14 +79,14 @@ export default function KantorenPage() {
         <div className="container-basis max-w-3xl">
           <h1 className="text-4xl font-bold mb-4">Kantoorruimte huren in Leeuwarden</h1>
           <p className="text-muted text-lg mb-6">
-            Professionele kantoorruimtes in een compleet gerenoveerd bedrijfsverzamelgebouw —
-            all-inclusive prijs, sterke community van 25+ ondernemers, gratis parkeren.
+            Professionele kantoorruimtes in een compleet gerenoveerd bedrijfsverzamelgebouw.
+            All-inclusive prijs, sterke community van 25+ ondernemers, gratis parkeren.
           </p>
           <ul className="space-y-2 text-sm text-muted mb-6">
             {[
               'Alles inbegrepen: WiFi, stroom, schoonmaak publieke ruimtes, parkeren',
               '24/7 toegang met eigen sleutel',
-              'Gemeubileerd beschikbaar — alleen je computer mee',
+              'Gemeubileerd beschikbaar, alleen je computer mee',
               'Sterke community van 25+ ondernemers',
             ].map(item => (
               <li key={item} className="flex items-center gap-2">
@@ -99,13 +99,13 @@ export default function KantorenPage() {
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0 mt-2" />
               <span>
-                <strong>Jaarcontract — meest gekozen.</strong> Zekerheid en na een jaar maandelijks opzegbaar met 3 maanden opzegtermijn. Bij de grootste units of meerdere units wordt een passend voorstel op maat gemaakt.
+                <strong>Jaarcontract, meest gekozen.</strong> Zekerheid en na een jaar maandelijks opzegbaar met 3 maanden opzegtermijn. Bij de grootste units of meerdere units wordt een passend voorstel op maat gemaakt.
               </span>
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0 mt-2" />
               <span>
-                <strong>Flexibel contract</strong> — al vanaf de eerste maand opzegbaar. Bekijk de voorwaarden bij de veelgestelde vragen hieronder.
+                <strong>Flexibel contract:</strong> al vanaf de eerste maand opzegbaar. Bekijk de voorwaarden bij de veelgestelde vragen hieronder.
                 Perfect voor beginnende ondernemers of ondernemers die gewoon flexibel willen blijven.
               </span>
             </li>
@@ -144,7 +144,7 @@ export default function KantorenPage() {
             <div>
               <h2 className="text-2xl font-bold mb-4">Alles geregeld. Jij hoeft alleen te werken.</h2>
               <p className="text-muted text-sm leading-relaxed mb-4">
-                De Basis is de afgelopen jaren volledig gerenoveerd — van vloer tot dak. Het pand is
+                De Basis is de afgelopen jaren volledig gerenoveerd, van vloer tot dak. Het pand is
                 goed geïsoleerd, heeft een wit dak dat de warmte reflecteert en zonnepanelen die
                 recent zijn geplaatst. Een duurzaam gebouw waar je je prettig voelt.
               </p>
@@ -154,18 +154,18 @@ export default function KantorenPage() {
                 geïsoleerd en jaloezieen zijn aanwezig in elke unit.
               </p>
               <p className="text-muted text-sm leading-relaxed mb-4">
-                Buiten is er een mooie buitenplek — ideaal om op warme zomerdagen even buiten te
+                Buiten is er een mooie buitenplek, ideaal om op warme zomerdagen even buiten te
                 werken of te lunchen. De locatie is rustig, maar uitstekend bereikbaar per auto,
                 fiets en bus. Gratis parkeren en elektrische laadpalen zijn aanwezig.
               </p>
               <p className="text-muted text-sm leading-relaxed mb-4">
                 De kantoren zelf zijn afgewerkt met moderne PVC, beton gietvloerlook of laminaatvloer,
                 strakke wanden en LED-verlichting. Representatief én prettig om in te werken.
-                Er is ruimte om zelf wat op te hangen of een wand te sauzen — alles is bespreekbaar.
+                Er is ruimte om zelf wat op te hangen of een wand te sauzen. Alles is bespreekbaar.
               </p>
               <p className="text-muted text-sm leading-relaxed">
                 Buiten bij de ingang staat een mooie reclamezuil waarop jij als huurder zichtbaar
-                bent. Daarnaast zijn er ingangsbordjes bij jouw kantoorunit mogelijk — zodat klanten
+                bent. Daarnaast zijn er ingangsbordjes bij jouw kantoorunit mogelijk, zodat klanten
                 en bezoekers je direct kunnen vinden. Een representatieve, professionele uitstraling
                 vanaf de eerste dag.
               </p>

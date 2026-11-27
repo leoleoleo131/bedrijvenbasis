@@ -93,7 +93,7 @@ Dit is reuze voordeel. Je kantoor betaalt praktisch al voor je vergaderruimte.
 
 ## Voor verschillende use-cases
 
-**Klantgesprekken.** Je bent consultant, adviseur of serviceprovider. Je wilt klanten ontmoeten. Een nette, neutrale plek waar je professioneel lijkt—en waar je client comfort heeft.
+**Klantgesprekken.** Je bent consultant, adviseur of serviceprovider. Je wilt klanten ontmoeten. Een nette, neutrale plek waar je professioneel lijkt en waar je client comfort heeft.
 
 **Team-vergaderingen.** Je leidt een klein team. Regelmatig moeten jullie samen zitten om diepgaand te overleggen. Thuis werkt niet. Een vergaderzaal wel.
 
@@ -101,7 +101,7 @@ Dit is reuze voordeel. Je kantoor betaalt praktisch al voor je vergaderruimte.
 
 **Interviews.** HR-professionals gebruiken vergaderzalen voor sollicitatiegesprekken. Professioneel, discreet, fatsoenlijk.
 
-**Brainstormsessies.** Creatief werk gaat beter als je fysiek in een ruimte bent. Whiteboards, flipcharts, post-its—tools voor brainstorm.
+**Brainstormsessies.** Creatief werk gaat beter als je fysiek in een ruimte bent. Whiteboards, flipcharts, post-its: tools voor brainstorm.
 
 **1-op-1 coaching.** Coaches, trainers en mentors ontmoeten cliënten in beschermde, professionele ruimtes.
 
@@ -141,7 +141,7 @@ Dit kost minder dan je apart boeken van kantoor EN vergaderruimte. Win-win.
 
 ## Voor je volgende vergadering
 
-De volgende keer je klant wil ontmoeten, partner overleggen, of team samenbrengen—denk aan de Basis. Professioneel. Betaalbaar. Geen gedoe.
+De volgende keer je klant wil ontmoeten, partner overleggen, of team samenbrengen, denk aan de Basis. Professioneel. Betaalbaar. Geen gedoe.
 
 **[Ontdek onze vergaderruimtes](https://bedrijvenbasis.nl/vergaderruimte/)** en boek je volgende meeting. Of **[neem contact op](https://bedrijvenbasis.nl/contact/)** voor vragen.
 
@@ -153,7 +153,7 @@ De volgende keer je klant wil ontmoeten, partner overleggen, of team samenbrenge
 Dat varieert. Zakenhotels en dure venues: €75-200/uur. Goedkopere kamers: €30-50/uur. De Basis zit in het betere, betaalbare segment: €25-100/uur afhankelijk van ruimtegrootte. En gratis voor kantoor-klanten.
 
 **Heb ik een contract nodig of kan ik zomaar per keer boeken?**
-Je kunt per keer boeken—geen contract nodig. Je boekt flexibel online of telefoon. Perfect voor onregelmatige vergaderingen. Wil je regelmatig? We kunnen ook maandabonnementen regelen voor kortere prijzen.
+Je kunt per keer boeken, zonder contract. Je boekt flexibel online of telefoon. Perfect voor onregelmatige vergaderingen. Wil je regelmatig? We kunnen ook maandabonnementen regelen voor kortere prijzen.
 
 **Kan ik hybrid vergaderen (sommigen in zaal, sommigen remote)?**
 Ja, absoluut. Alle vergaderzalen hebben wifi, een grote monitor/beamer en video conferencing setup. Je hoeft only de Zoom/Teams link te delen en remote deelnemers zien alles. Dit werkt goed.
