@@ -67,10 +67,10 @@ function doPost(e) {
     var huurder = d.huurder === true;
     var factuur = huurder ? '' : schoon_(d.factuur, 300);
 
-    if (!naam) return fout_('Vul je naam in.');
-    if (!bedrijf) return fout_('Vul je bedrijfsnaam in.');
+    if (!naam && !bedrijf) return fout_('Vul je naam of bedrijfsnaam in.');
     if (!huurder && !factuur) return fout_('Vul je factuurgegevens in.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fout_('Dit e-mailadres klopt niet.');
+    if (!huurder && !email) return fout_('Vul je e-mailadres in.');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fout_('Dit e-mailadres klopt niet.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return fout_('Ongeldige datum.');
     if (datum < CONFIG.vanaf || datum > CONFIG.tot) return fout_('Deze datum valt buiten de reserveerperiode.');
     if (CONFIG.gesloten.indexOf(datum) !== -1) return fout_('De vergaderruimte is op deze dag gesloten.');
@@ -90,7 +90,7 @@ function doPost(e) {
     if (overlap) return fout_('Net te laat, dit tijdslot is zojuist gereserveerd. Kies een ander tijdstip.', 'bezet');
 
     var vanafVandaag = vandaag_();
-    var actiefVoorEmail = rijen.filter(function (r) { return r.email === email && r.datum >= vanafVandaag; }).length;
+    var actiefVoorEmail = email ? rijen.filter(function (r) { return r.email === email && r.datum >= vanafVandaag; }).length : 0;
     if (actiefVoorEmail >= CONFIG.maxActiefPerEmail) {
       return fout_('Je hebt al ' + actiefVoorEmail + ' reserveringen open staan. Neem contact op als je meer wilt reserveren.');
     }
@@ -167,7 +167,7 @@ function mails_(r) {
 
   var html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;line-height:1.5">' +
-    '<p>Hoi ' + esc_(r.naam) + ',</p>' +
+    '<p>Hoi ' + esc_(r.naam || r.bedrijf) + ',</p>' +
     '<p>Je reservering van de vergaderruimte staat vast:</p>' +
     '<table style="border-collapse:collapse;margin:12px 0">' +
     rij_('Wanneer', wanneer) + rij_('Bedrijf', r.bedrijf) + rij_('Prijs', prijs) +
@@ -178,7 +178,7 @@ function mails_(r) {
     '<p>Kun je toch niet? Antwoord dan even op deze mail, dan geven we het tijdslot weer vrij.</p>' +
     '<p>Tot dan!<br>De Basis Leeuwarden<br>(+31) 58 203 00 88</p></div>';
 
-  MailApp.sendEmail({
+  if (r.email) MailApp.sendEmail({
     to: r.email,
     subject: 'Bevestiging vergaderruimte De Basis: ' + wanneer,
     htmlBody: html,
@@ -186,7 +186,7 @@ function mails_(r) {
     replyTo: CONFIG.eigenaarEmail,
   });
 
-  MailApp.sendEmail({
+  var melding = {
     to: CONFIG.eigenaarEmail,
     subject: 'Nieuwe reservering vergaderruimte: ' + wanneer,
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px">' +
@@ -195,8 +195,9 @@ function mails_(r) {
       (r.factuur ? rij_('Factuurgegevens', r.factuur) : '') +
       '</table><p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Open het overzicht</a></p></div>',
     name: 'Reserveringen website',
-    replyTo: r.email,
-  });
+  };
+  if (r.email) melding.replyTo = r.email;
+  MailApp.sendEmail(melding);
 }
 
 function rij_(k, v) {

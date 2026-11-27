@@ -80,6 +80,7 @@ export default function BookingCalendar() {
   const [melding, setMelding] = useState('')
   // null = nog niet gekozen; verplicht kiezen tussen huurder en geen huurder
   const [huurder, setHuurder] = useState<boolean | null>(null)
+  const [metMail, setMetMail] = useState(false)
 
   const laadBezet = () => {
     setLaden(true)
@@ -139,12 +140,16 @@ export default function BookingCalendar() {
     e.preventDefault()
     if (!datum || van === null) return
     const f = new FormData(e.currentTarget)
+    const naam = String(f.get('naam') || '').trim()
+    const bedrijf = String(f.get('bedrijf') || '').trim()
+    if (!naam && !bedrijf) { setMelding('Vul je naam of bedrijfsnaam in.'); return }
+    setMetMail(!!String(f.get('email') || '').trim())
     setStatus('versturen')
     setMelding('')
     try {
       const r = await verstuur({
         datum, van, uren,
-        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'), huurder: huurder === true,
+        naam, bedrijf, email: f.get('email'), website: f.get('website'), huurder: huurder === true,
         factuur: huurder === false ? f.get('factuur') : '',
       })
       if (r.ok) {
@@ -177,7 +182,7 @@ export default function BookingCalendar() {
         <p className="text-muted mb-1">
           {mooieDatum(datum)}, {uur(van)} tot {uur(van + uren)} uur
         </p>
-        <p className="text-muted text-sm mb-8">Je ontvangt een bevestiging per e-mail.</p>
+        <p className="text-muted text-sm mb-8">{metMail ? 'Je ontvangt een bevestiging per e-mail.' : 'Hij staat in de agenda. Tot dan!'}</p>
         <button
           type="button"
           onClick={() => { setStatus('idle'); setVan(null); setDatum(null) }}
@@ -301,14 +306,7 @@ export default function BookingCalendar() {
               {van !== null && (
                 <form onSubmit={onSubmit} className="space-y-3">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">3. Jouw gegevens</p>
-                  <input name="naam" required autoComplete="name" placeholder="Naam" aria-label="Naam"
-                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-                  <input name="bedrijf" required autoComplete="organization" placeholder="Bedrijfsnaam" aria-label="Bedrijfsnaam"
-                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-                  <input name="email" type="email" required autoComplete="email" placeholder="E-mailadres" aria-label="E-mailadres"
-                    className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-                  <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                  <fieldset className="space-y-2 pt-1">
+                  <fieldset className="space-y-2">
                     <legend className="sr-only">Huur je een kantoor bij de Basis?</legend>
                     {[
                       { waarde: true, tekst: 'Ik huur een kantoor bij de Basis' },
@@ -317,18 +315,31 @@ export default function BookingCalendar() {
                       <label key={String(o.waarde)} className="flex items-center gap-2 text-sm cursor-pointer select-none">
                         <input type="checkbox" name="huurder" required={huurder === null}
                           checked={huurder === o.waarde}
-                          onChange={e => setHuurder(e.target.checked ? o.waarde : null)}
+                          onChange={e => { setHuurder(e.target.checked ? o.waarde : null); setMelding('') }}
                           className="w-4 h-4 accent-black" />
                         {o.tekst}{o.waarde && cfg.huurderGratis ? <span className="font-bold">*</span> : null}
                       </label>
                     ))}
                   </fieldset>
-                  {huurder === false && (
-                    <textarea name="factuur" required rows={3} autoComplete="street-address"
-                      placeholder="Factuurgegevens: adres, postcode en plaats (en eventueel btw-nummer)"
-                      aria-label="Factuurgegevens"
-                      className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                  {huurder !== null && (
+                    <>
+                      <input name="naam" autoComplete="name" placeholder="Naam" aria-label="Naam"
+                        className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                      <input name="bedrijf" autoComplete="organization" placeholder="Bedrijfsnaam" aria-label="Bedrijfsnaam"
+                        className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                      <input name="email" type="email" required={huurder === false} autoComplete="email"
+                        placeholder={huurder ? 'E-mailadres (optioneel, voor een bevestiging)' : 'E-mailadres'} aria-label="E-mailadres"
+                        className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                      {huurder === false && (
+                        <textarea name="factuur" required rows={3} autoComplete="street-address"
+                          placeholder="Factuurgegevens: adres, postcode en plaats (en eventueel btw-nummer)"
+                          aria-label="Factuurgegevens"
+                          className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+                      )}
+                      {huurder && <p className="text-xs text-muted">Naam of bedrijfsnaam is genoeg.</p>}
+                    </>
                   )}
+                  <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
                   {melding && <p className="text-sm text-red-600">{melding}</p>}
 
