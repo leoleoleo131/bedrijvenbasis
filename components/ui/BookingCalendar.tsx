@@ -78,6 +78,7 @@ export default function BookingCalendar() {
   const [van, setVan] = useState<number | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [melding, setMelding] = useState('')
+  const [huurder, setHuurder] = useState(false)
 
   const laadBezet = () => {
     setLaden(true)
@@ -142,7 +143,7 @@ export default function BookingCalendar() {
     try {
       const r = await verstuur({
         datum, van, uren,
-        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'),
+        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'), huurder,
       })
       if (r.ok) {
         setStatus('klaar')
@@ -190,10 +191,16 @@ export default function BookingCalendar() {
 
   return (
     <div className="bg-white rounded-card shadow-card overflow-hidden max-w-4xl mx-auto">
-      {cfg.gratis && (
-        <div className="bg-primary text-black text-sm font-medium text-center px-4 py-2.5">
-          {cfg.actieTekst}. Reserveer 1 of 2 uur, zonder kosten.
-        </div>
+      {cfg.huurderGratis && (
+        <details className="group bg-primary text-black text-sm px-4 py-2.5">
+          <summary className="list-none cursor-pointer text-center font-medium [&::-webkit-details-marker]:hidden">
+            {cfg.huurderTekst}<span className="font-bold">*</span>{' '}
+            <span className="text-xs underline underline-offset-2 group-open:hidden">voorwaarden</span>
+          </summary>
+          <p className="text-xs text-black/80 text-center max-w-xl mx-auto mt-2">
+            <span className="font-semibold">* Voorwaarden:</span> {cfg.huurderVoorwaarden}
+          </p>
+        </details>
       )}
 
       <div className="grid md:grid-cols-[1.1fr_1fr]">
@@ -299,6 +306,13 @@ export default function BookingCalendar() {
                   <input name="email" type="email" required autoComplete="email" placeholder="E-mailadres" aria-label="E-mailadres"
                     className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                   <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                  {cfg.huurderGratis && (
+                    <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
+                      <input type="checkbox" checked={huurder} onChange={e => setHuurder(e.target.checked)}
+                        className="w-4 h-4 accent-black" />
+                      Ik huur een kantoor bij de Basis
+                    </label>
+                  )}
 
                   {melding && <p className="text-sm text-red-600">{melding}</p>}
 
@@ -307,7 +321,7 @@ export default function BookingCalendar() {
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary rounded-btn font-medium text-sm hover:bg-primary-hover transition-colors disabled:opacity-60"
                   >
                     {status === 'versturen' && <Loader2 size={16} className="animate-spin" />}
-                    Reserveer {uur(van)} tot {uur(van + uren)}{cfg.gratis ? ', gratis' : ''}
+                    Reserveer {uur(van)} tot {uur(van + uren)}{huurder && cfg.huurderGratis ? ', gratis' : ''}
                   </button>
                 </form>
               )}
@@ -315,6 +329,13 @@ export default function BookingCalendar() {
           )}
         </div>
       </div>
+      <p className="text-[11px] text-center text-muted px-4 py-2.5 border-t border-black/5">
+        Tarieven excl. btw:{' '}
+        {cfg.tarieven.map((t, i) => (
+          <span key={t.label}>{i > 0 ? ' · ' : ''}{t.label} €{t.prijs}</span>
+        ))}
+        . Langer dan 2 uur? Bel (+31) 58 203 00 88.
+      </p>
       {isDemo && (
         <p className="text-[11px] text-center text-muted py-2 border-t border-black/5">Demo-modus: reserveringen worden alleen lokaal opgeslagen tot de Apps Script-URL is ingevuld.</p>
       )}

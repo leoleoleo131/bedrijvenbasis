@@ -22,11 +22,10 @@ var CONFIG = {
   maxActiefPerEmail: 3,            // max. aantal openstaande reserveringen per e-mailadres
   eigenaarEmail: 'info@bedrijvenbasis.nl',
   afzenderNaam: 'De Basis Leeuwarden',
-  gratis: true,
 };
 
 var TABBLAD = 'Reserveringen';
-var KOLOMMEN = ['Aangemaakt', 'Datum', 'Dag', 'Van', 'Tot', 'Uren', 'Naam', 'Bedrijf', 'E-mail', 'Status', 'Opmerking'];
+var KOLOMMEN = ['Aangemaakt', 'Datum', 'Dag', 'Van', 'Tot', 'Uren', 'Naam', 'Bedrijf', 'E-mail', 'Status', 'Opmerking', 'Huurder'];
 var DAGNAMEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
@@ -65,6 +64,7 @@ function doPost(e) {
     var datum = String(d.datum || '');
     var van = parseInt(d.van, 10);
     var uren = parseInt(d.uren, 10);
+    var huurder = d.huurder === true;
 
     if (!naam) return fout_('Vul je naam in.');
     if (!bedrijf) return fout_('Vul je bedrijfsnaam in.');
@@ -95,10 +95,10 @@ function doPost(e) {
     var vanTxt = uur_(van), totTxt = uur_(tot);
     blad_().appendRow([
       Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyy-MM-dd HH:mm'),
-      datum, DAGNAMEN[dag], vanTxt, totTxt, uren, naam, bedrijf, email, 'bevestigd', '',
+      datum, DAGNAMEN[dag], vanTxt, totTxt, uren, naam, bedrijf, email, 'bevestigd', '', huurder ? 'ja' : 'nee',
     ]);
 
-    mails_({ naam: naam, bedrijf: bedrijf, email: email, datum: datum, dag: dag, van: vanTxt, tot: totTxt, uren: uren });
+    mails_({ naam: naam, bedrijf: bedrijf, email: email, datum: datum, dag: dag, van: vanTxt, tot: totTxt, uren: uren, huurder: huurder });
 
     return json_({ ok: true });
   } catch (err) {
@@ -121,6 +121,10 @@ function blad_() {
     sh.setColumnWidths(1, KOLOMMEN.length, 130);
     var regel = SpreadsheetApp.newDataValidation().requireValueInList(['bevestigd', 'geannuleerd'], true).build();
     sh.getRange('J2:J').setDataValidation(regel);
+  }
+  // Nieuwe kolommen achteraan in bestaande sheets ook een kop geven
+  if (sh.getRange(1, KOLOMMEN.length).getValue() !== KOLOMMEN[KOLOMMEN.length - 1]) {
+    sh.getRange(1, 1, 1, KOLOMMEN.length).setValues([KOLOMMEN]).setFontWeight('bold').setBackground('#FEDF0B');
   }
   return sh;
 }
@@ -146,7 +150,9 @@ function actieveRijen_() {
 function mails_(r) {
   var datumNl = DAGNAMEN[r.dag] + ' ' + parseInt(r.datum.slice(8, 10), 10) + ' ' + MAANDEN[parseInt(r.datum.slice(5, 7), 10) - 1] + ' ' + r.datum.slice(0, 4);
   var wanneer = datumNl + ', ' + r.van + ' tot ' + r.tot + ' uur';
-  var prijs = CONFIG.gratis ? 'Gratis (actie december t/m februari)' : 'Volgens tarief';
+  var prijs = r.huurder
+    ? 'Gratis voor huurders (één blok van max. 2 uur). Twee of meer blokken achter elkaar worden wel gefactureerd.'
+    : '€35 excl. btw (tot 2 uur). Je ontvangt hiervoor een factuur.';
 
   var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent('Vergaderruimte De Basis')
@@ -180,7 +186,7 @@ function mails_(r) {
     subject: 'Nieuwe reservering vergaderruimte: ' + wanneer,
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px">' +
       '<table style="border-collapse:collapse">' +
-      rij_('Wanneer', wanneer) + rij_('Naam', r.naam) + rij_('Bedrijf', r.bedrijf) + rij_('E-mail', r.email) +
+      rij_('Wanneer', wanneer) + rij_('Naam', r.naam) + rij_('Bedrijf', r.bedrijf) + rij_('E-mail', r.email) + rij_('Huurder', r.huurder ? 'ja' : 'nee') +
       '</table><p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Open het overzicht</a></p></div>',
     name: 'Reserveringen website',
     replyTo: r.email,

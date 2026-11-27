@@ -2,7 +2,6 @@ import Image from 'next/image'
 import { Star } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { units } from '@/data/units'
-import { reserveren } from '@/data/reserveren'
 
 // Prijs en maten komen uit data/units.ts, zodat de hero altijd klopt met wat er vrij is
 const vrij = units.filter(u => u.status === 'beschikbaar')
@@ -10,8 +9,6 @@ const vanafPrijs = vrij.length ? Math.min(...vrij.map(u => u.prijs)) : null
 const kleinste = vrij.length ? Math.min(...vrij.map(u => u.oppervlakte)) : null
 const grootste = vrij.length ? Math.max(...vrij.map(u => u.oppervlakte)) : null
 
-// Gratis-actie vergaderruimte tonen zolang de actieperiode loopt (site bouwt wekelijks opnieuw)
-const actieLoopt = reserveren.gratis && new Date().toISOString().slice(0, 10) <= reserveren.tot
 
 export default function Hero() {
   return (
@@ -51,16 +48,7 @@ export default function Hero() {
 
         <div className="flex flex-col sm:flex-row gap-4">
           <Button href="/kantoren/" variant="primary">Bekijk vrije kantoren</Button>
-          {actieLoopt ? (
-            <Button href="/#reserveren" variant="ghost-light" className="gap-2">
-              Vergaderruimte gratis proberen
-              <span className="text-[11px] font-semibold uppercase tracking-wide bg-primary text-black rounded px-1.5 py-0.5">
-                t/m feb
-              </span>
-            </Button>
-          ) : (
-            <Button href="/vergaderruimte/" variant="ghost-light">Reserveer vergaderruimte</Button>
-          )}
+          <Button href="/#reserveren" variant="ghost-light">Reserveer vergaderruimte</Button>
         </div>
       </div>
     </section>

@@ -35,11 +35,11 @@ const faqItems = [
   },
   {
     vraag: 'Hoe reserveer ik de vergaderruimte?',
-    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1 of 2 uur) en vul je naam, bedrijfsnaam en e-mailadres in. Je ontvangt direct een bevestiging per e-mail. In december, januari en februari is reserveren gratis. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
+    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1 of 2 uur) en vul je naam, bedrijfsnaam en e-mailadres in. Je ontvangt direct een bevestiging per e-mail. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis reserveren. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
   },
   {
-    vraag: 'Is de vergaderruimte echt gratis in december, januari en februari?',
-    antwoord: 'Ja. Van 1 december tot en met 28 februari kun je de vergaderruimte gratis reserveren voor 1 of 2 uur, op werkdagen tussen 9:00 en 17:00. Je zit nergens aan vast. Kun je toch niet? Laat het even weten, dan geven we het tijdslot weer vrij.',
+    vraag: 'Wat kost de vergaderruimte?',
+    antwoord: 'Twee uur kost €35, een dagdeel (4 uur) €65 en een hele dag (8 uur) €120, allemaal excl. btw. Koffie, thee en water zijn inbegrepen. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis gebruiken. Twee of meer blokken achter elkaar worden wel gefactureerd.',
   },
   {
     vraag: 'Is er gratis parkeren bij de vergaderruimte?',
@@ -127,14 +127,8 @@ export default function VergaderruimtePage() {
       <section id="reserveren" className="section-padding bg-surface">
         <div className="container-basis">
           <h2 className="text-2xl font-bold mb-2 text-center">Reserveer de vergaderruimte</h2>
-          <p className="text-sm text-muted text-center mb-2">
-            Kies een dag en tijd, vul drie velden in en klaar. In december, januari en februari gratis.
-          </p>
-          <p className="text-sm text-center bg-white border border-black/10 rounded-card px-4 py-3 max-w-xl mx-auto">
-            <strong>Huurder van de Basis?</strong> De 50% huurderkorting wordt verrekend op de factuur.
-          </p>
-          <p className="text-sm text-center text-muted mb-8 max-w-xl mx-auto mt-2">
-            Prijzen zijn excl. btw.
+          <p className="text-sm text-muted text-center mb-8">
+            Kies een dag en tijd, vul drie velden in en klaar.
           </p>
           <BookingCalendar />
         </div>

@@ -10,9 +10,18 @@ export const reserveren = {
   vanaf: '2026-12-01',
   tot: '2027-02-28',
 
-  // Gratis actie in deze periode
-  gratis: true,
-  actieTekst: 'Gratis in december, januari en februari',
+  // Tarieven (excl. btw), klein getoond onder de kalender
+  tarieven: [
+    { label: '2 uur', prijs: 35 },
+    { label: 'Dagdeel (4 uur)', prijs: 65 },
+    { label: 'Hele dag (8 uur)', prijs: 120 },
+  ],
+
+  // Huurders: momenteel één blok van max. 2 uur gratis
+  huurderGratis: true,
+  huurderTekst: 'Huurder van de Basis? Momenteel één blok van max. 2 uur gratis.',
+  huurderVoorwaarden:
+    'Gratis geldt voor één blok van maximaal 2 uur per keer. Twee of meer blokken achter elkaar zijn niet toegestaan als gratis gebruik: die worden wel gefactureerd volgens het tarief.',
 
   // Openingstijden vergaderruimte (hele uren). Laatste blok eindigt om `eindUur`.
   beginUur: 9,
