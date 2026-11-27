@@ -17,7 +17,7 @@ var CONFIG = {
   beginUur: 9,
   eindUur: 17,
   dagen: [1, 2, 3, 4, 5],
-  duurOpties: [1, 2],
+  duurOpties: [1, 2, 4, 8],
   gesloten: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
   maxActiefPerEmail: 3,            // max. aantal openstaande reserveringen per e-mailadres
   eigenaarEmail: 'info@bedrijvenbasis.nl',
@@ -25,7 +25,7 @@ var CONFIG = {
 };
 
 var TABBLAD = 'Reserveringen';
-var KOLOMMEN = ['Aangemaakt', 'Datum', 'Dag', 'Van', 'Tot', 'Uren', 'Naam', 'Bedrijf', 'E-mail', 'Status', 'Opmerking', 'Huurder'];
+var KOLOMMEN = ['Aangemaakt', 'Datum', 'Dag', 'Van', 'Tot', 'Uren', 'Naam', 'Bedrijf', 'E-mail', 'Status', 'Opmerking', 'Huurder', 'Factuurgegevens'];
 var DAGNAMEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 var MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 
@@ -65,16 +65,18 @@ function doPost(e) {
     var van = parseInt(d.van, 10);
     var uren = parseInt(d.uren, 10);
     var huurder = d.huurder === true;
+    var factuur = huurder ? '' : schoon_(d.factuur, 300);
 
     if (!naam) return fout_('Vul je naam in.');
     if (!bedrijf) return fout_('Vul je bedrijfsnaam in.');
+    if (!huurder && !factuur) return fout_('Vul je factuurgegevens in.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fout_('Dit e-mailadres klopt niet.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) return fout_('Ongeldige datum.');
     if (datum < CONFIG.vanaf || datum > CONFIG.tot) return fout_('Deze datum valt buiten de reserveerperiode.');
     if (CONFIG.gesloten.indexOf(datum) !== -1) return fout_('De vergaderruimte is op deze dag gesloten.');
     var dag = weekdag_(datum);
     if (CONFIG.dagen.indexOf(dag) === -1) return fout_('Op deze dag kan niet gereserveerd worden.');
-    if (CONFIG.duurOpties.indexOf(uren) === -1) return fout_('Kies 1 of 2 uur.');
+    if (CONFIG.duurOpties.indexOf(uren) === -1) return fout_('Kies 1, 2 of 4 uur of de hele dag.');
     if (isNaN(van) || van < CONFIG.beginUur || van + uren > CONFIG.eindUur) return fout_('Dit tijdstip is niet beschikbaar.');
     if (datum < vandaag_()) return fout_('Deze datum is al voorbij.');
 
@@ -95,10 +97,10 @@ function doPost(e) {
     var vanTxt = uur_(van), totTxt = uur_(tot);
     blad_().appendRow([
       Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyy-MM-dd HH:mm'),
-      datum, DAGNAMEN[dag], vanTxt, totTxt, uren, naam, bedrijf, email, 'bevestigd', '', huurder ? 'ja' : 'nee',
+      datum, DAGNAMEN[dag], vanTxt, totTxt, uren, naam, bedrijf, email, 'bevestigd', '', huurder ? 'ja' : 'nee', factuur,
     ]);
 
-    mails_({ naam: naam, bedrijf: bedrijf, email: email, datum: datum, dag: dag, van: vanTxt, tot: totTxt, uren: uren, huurder: huurder });
+    mails_({ naam: naam, bedrijf: bedrijf, email: email, datum: datum, dag: dag, van: vanTxt, tot: totTxt, uren: uren, huurder: huurder, factuur: factuur });
 
     return json_({ ok: true });
   } catch (err) {
@@ -150,9 +152,11 @@ function actieveRijen_() {
 function mails_(r) {
   var datumNl = DAGNAMEN[r.dag] + ' ' + parseInt(r.datum.slice(8, 10), 10) + ' ' + MAANDEN[parseInt(r.datum.slice(5, 7), 10) - 1] + ' ' + r.datum.slice(0, 4);
   var wanneer = datumNl + ', ' + r.van + ' tot ' + r.tot + ' uur';
-  var prijs = r.huurder
+  var prijs = r.huurder && r.uren <= 2
     ? 'Gratis voor huurders (één blok van max. 2 uur). Twee of meer blokken achter elkaar worden wel gefactureerd.'
-    : '€35 excl. btw (tot 2 uur). Je ontvangt hiervoor een factuur.';
+    : r.uren <= 2 ? '€35 excl. btw (tot 2 uur). Je ontvangt hiervoor een factuur.'
+    : r.uren === 4 ? '€65 excl. btw (dagdeel). Je ontvangt hiervoor een factuur.'
+    : '€120 excl. btw (hele dag). Je ontvangt hiervoor een factuur.';
 
   var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent('Vergaderruimte De Basis')
@@ -187,6 +191,7 @@ function mails_(r) {
     htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px">' +
       '<table style="border-collapse:collapse">' +
       rij_('Wanneer', wanneer) + rij_('Naam', r.naam) + rij_('Bedrijf', r.bedrijf) + rij_('E-mail', r.email) + rij_('Huurder', r.huurder ? 'ja' : 'nee') +
+      (r.factuur ? rij_('Factuurgegevens', r.factuur) : '') +
       '</table><p><a href="' + SpreadsheetApp.getActive().getUrl() + '">Open het overzicht</a></p></div>',
     name: 'Reserveringen website',
     replyTo: r.email,

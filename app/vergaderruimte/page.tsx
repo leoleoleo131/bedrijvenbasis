@@ -35,7 +35,7 @@ const faqItems = [
   },
   {
     vraag: 'Hoe reserveer ik de vergaderruimte?',
-    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1 of 2 uur) en vul je naam, bedrijfsnaam en e-mailadres in. Je ontvangt direct een bevestiging per e-mail. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis reserveren. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
+    antwoord: 'Reserveren gaat eenvoudig via de kalender op deze pagina. Kies een dag, een tijd (1, 2 of 4 uur of de hele dag) en vul je naam, bedrijfsnaam en e-mailadres in. Je ontvangt direct een bevestiging per e-mail. Huurders van de Basis kunnen momenteel één blok van maximaal 2 uur gratis reserveren. Heb je een vraag of speciale wens? Bel ons op (+31) 58 203 00 88 of mail naar info@bedrijvenbasis.nl.',
   },
   {
     vraag: 'Wat kost de vergaderruimte?',

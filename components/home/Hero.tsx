@@ -14,10 +14,10 @@ export default function Hero() {
   return (
     <section className="relative min-h-[600px] md:min-h-[680px] flex items-center">
       <Image
-        src="/images/pand.webp"
+        src="/images/pand-hero.webp"
         alt="Bedrijfsverzamelgebouw de Basis aan de Mr. P.J. Troelstraweg in Leeuwarden"
         fill
-        className="object-cover object-[70%_center]"
+        className="object-cover object-center"
         priority
       />
       {/* Donker aan de tekstkant, het pand rechts blijft zichtbaar */}

@@ -78,7 +78,8 @@ export default function BookingCalendar() {
   const [van, setVan] = useState<number | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [melding, setMelding] = useState('')
-  const [huurder, setHuurder] = useState(false)
+  // null = nog niet gekozen; verplicht kiezen tussen huurder en geen huurder
+  const [huurder, setHuurder] = useState<boolean | null>(null)
 
   const laadBezet = () => {
     setLaden(true)
@@ -143,7 +144,8 @@ export default function BookingCalendar() {
     try {
       const r = await verstuur({
         datum, van, uren,
-        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'), huurder,
+        naam: f.get('naam'), bedrijf: f.get('bedrijf'), email: f.get('email'), website: f.get('website'), huurder: huurder === true,
+        factuur: huurder === false ? f.get('factuur') : '',
       })
       if (r.ok) {
         setStatus('klaar')
@@ -276,7 +278,7 @@ export default function BookingCalendar() {
                     key={u} type="button" onClick={() => kiesUren(u)} aria-pressed={uren === u}
                     className={`px-4 py-1.5 rounded-[7px] text-sm font-medium transition-colors ${uren === u ? 'bg-black text-white' : 'hover:bg-surface'}`}
                   >
-                    {u} uur
+                    {u === cfg.eindUur - cfg.beginUur ? 'Hele dag' : `${u} uur`}
                   </button>
                 ))}
               </div>
@@ -306,12 +308,26 @@ export default function BookingCalendar() {
                   <input name="email" type="email" required autoComplete="email" placeholder="E-mailadres" aria-label="E-mailadres"
                     className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                   <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-                  {cfg.huurderGratis && (
-                    <label className="flex items-center gap-2 text-sm cursor-pointer select-none">
-                      <input type="checkbox" checked={huurder} onChange={e => setHuurder(e.target.checked)}
-                        className="w-4 h-4 accent-black" />
-                      Ik huur een kantoor bij de Basis
-                    </label>
+                  <fieldset className="space-y-2 pt-1">
+                    <legend className="sr-only">Huur je een kantoor bij de Basis?</legend>
+                    {[
+                      { waarde: true, tekst: 'Ik huur een kantoor bij de Basis' },
+                      { waarde: false, tekst: 'Ik huur geen kantoor bij de Basis' },
+                    ].map(o => (
+                      <label key={String(o.waarde)} className="flex items-center gap-2 text-sm cursor-pointer select-none">
+                        <input type="checkbox" name="huurder" required={huurder === null}
+                          checked={huurder === o.waarde}
+                          onChange={e => setHuurder(e.target.checked ? o.waarde : null)}
+                          className="w-4 h-4 accent-black" />
+                        {o.tekst}{o.waarde && cfg.huurderGratis ? <span className="font-bold">*</span> : null}
+                      </label>
+                    ))}
+                  </fieldset>
+                  {huurder === false && (
+                    <textarea name="factuur" required rows={3} autoComplete="street-address"
+                      placeholder="Factuurgegevens: adres, postcode en plaats (en eventueel btw-nummer)"
+                      aria-label="Factuurgegevens"
+                      className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                   )}
 
                   {melding && <p className="text-sm text-red-600">{melding}</p>}
@@ -321,7 +337,7 @@ export default function BookingCalendar() {
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary rounded-btn font-medium text-sm hover:bg-primary-hover transition-colors disabled:opacity-60"
                   >
                     {status === 'versturen' && <Loader2 size={16} className="animate-spin" />}
-                    Reserveer {uur(van)} tot {uur(van + uren)}{huurder && cfg.huurderGratis ? ', gratis' : ''}
+                    Reserveer {uur(van)} tot {uur(van + uren)}{huurder === true && cfg.huurderGratis && uren <= 2 ? ', gratis' : ''}
                   </button>
                 </form>
               )}
@@ -334,7 +350,7 @@ export default function BookingCalendar() {
         {cfg.tarieven.map((t, i) => (
           <span key={t.label}>{i > 0 ? ' · ' : ''}{t.label} €{t.prijs}</span>
         ))}
-        . Langer dan 2 uur? Bel (+31) 58 203 00 88.
+        .
       </p>
       {isDemo && (
         <p className="text-[11px] text-center text-muted py-2 border-t border-black/5">Demo-modus: reserveringen worden alleen lokaal opgeslagen tot de Apps Script-URL is ingevuld.</p>

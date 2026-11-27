@@ -31,7 +31,7 @@ export const reserveren = {
   dagen: [1, 2, 3, 4, 5],
 
   // Te kiezen duur in uren
-  duurOpties: [1, 2],
+  duurOpties: [1, 2, 4, 8],
 
   // Gesloten dagen
   gesloten: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
