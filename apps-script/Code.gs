@@ -67,7 +67,8 @@ function doPost(e) {
     var huurder = d.huurder === true;
     var factuur = huurder ? '' : schoon_(d.factuur, 300);
 
-    if (!naam && !bedrijf) return fout_('Vul je naam of bedrijfsnaam in.');
+    if (!naam) return fout_('Vul je naam in.');
+    if (!bedrijf) return fout_('Vul je bedrijfsnaam in.');
     if (!huurder && !factuur) return fout_('Vul je factuurgegevens in.');
     if (!huurder && !email) return fout_('Vul je e-mailadres in.');
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fout_('Dit e-mailadres klopt niet.');
@@ -165,6 +166,14 @@ function mails_(r) {
     + '&ctz=Europe/Amsterdam'
     + '&location=' + encodeURIComponent('Mr. P.J. Troelstraweg 149, 8919 AA Leeuwarden');
 
+  var p = r.datum.split('-');
+  var off = Utilities.formatDate(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12)), 'Europe/Amsterdam', 'XXX');
+  var outlook = 'https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent'
+    + '&subject=' + encodeURIComponent('Vergaderruimte De Basis')
+    + '&startdt=' + encodeURIComponent(r.datum + 'T' + r.van + ':00' + off)
+    + '&enddt=' + encodeURIComponent(r.datum + 'T' + r.tot + ':00' + off)
+    + '&location=' + encodeURIComponent('Mr. P.J. Troelstraweg 149, 8919 AA Leeuwarden');
+
   var html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;color:#111;line-height:1.5">' +
     '<p>Hoi ' + esc_(r.naam || r.bedrijf) + ',</p>' +
@@ -174,7 +183,7 @@ function mails_(r) {
     rij_('Adres', 'Mr. P.J. Troelstraweg 149, 8919 AA Leeuwarden') +
     '</table>' +
     '<p>Loop na de hoofdingang de lange gang in; aan het einde bij de kantine is de vergaderruimte direct rechts. Koffie, thee en water staan klaar. Parkeren is gratis.</p>' +
-    '<p><a href="' + gcal + '" style="color:#111;font-weight:bold">+ Zet in je agenda</a></p>' +
+    '<p>Zet in je agenda: <a href="' + gcal + '" style="color:#111;font-weight:bold">Google Agenda</a> · <a href="' + outlook + '" style="color:#111;font-weight:bold">Outlook</a></p>' +
     '<p>Kun je toch niet? Antwoord dan even op deze mail, dan geven we het tijdslot weer vrij.</p>' +
     '<p>Tot dan!<br>De Basis Leeuwarden<br>(+31) 58 203 00 88</p></div>';
 

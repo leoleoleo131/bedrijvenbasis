@@ -30,6 +30,83 @@ const mooieDatum = (s: string) => {
   return `${DAGEN[weekdag(s)]} ${d} ${MAANDEN[m - 1]}${y !== new Date().getFullYear() ? ' ' + y : ''}`
 }
 
+// Offset van Europe/Amsterdam op een datum, bijv. '+01:00' (winter) of '+02:00' (zomer)
+const amsOffset = (d: string) => {
+  const [y, m, dd] = d.split('-').map(Number)
+  const naam = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Amsterdam', timeZoneName: 'shortOffset' })
+    .formatToParts(new Date(Date.UTC(y, m - 1, dd, 12))).find(p => p.type === 'timeZoneName')?.value || 'GMT+1'
+  const [, teken = '+', h = '1', min = '0'] = naam.match(/GMT([+-])?(\d+)?(?::(\d+))?/) || []
+  return `${teken}${pad(Number(h))}:${pad(Number(min))}`
+}
+
+const ADRES = 'Mr. P.J. Troelstraweg 149, 8919 AA Leeuwarden'
+const TITEL = 'Vergaderruimte De Basis'
+
+function agendaLinks(d: string, van: number, tot: number) {
+  const off = amsOffset(d)
+  const start = `${d}T${uur(van)}:00${off}`
+  const eind = `${d}T${uur(tot)}:00${off}`
+  const kort = d.replace(/-/g, '')
+  const google = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + `&text=${encodeURIComponent(TITEL)}&dates=${kort}T${pad(van)}0000/${kort}T${pad(tot)}0000`
+    + `&ctz=Europe/Amsterdam&location=${encodeURIComponent(ADRES)}`
+  const outlookQs = `subject=${encodeURIComponent(TITEL)}&startdt=${encodeURIComponent(start)}&enddt=${encodeURIComponent(eind)}`
+    + `&location=${encodeURIComponent(ADRES)}&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent`
+  const utc = (t: string) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//De Basis//Reserveren//NL', 'BEGIN:VEVENT',
+    `UID:${kort}-${van}-${Date.now()}@bedrijvenbasis.nl`, `DTSTAMP:${utc(new Date().toISOString())}`,
+    `DTSTART:${utc(start)}`, `DTEND:${utc(eind)}`, `SUMMARY:${TITEL}`, `LOCATION:${ADRES.replace(/,/g, '\\,')}`,
+    'END:VEVENT', 'END:VCALENDAR',
+  ].join('\r\n')
+  return {
+    google,
+    outlook: `https://outlook.office.com/calendar/0/deeplink/compose?${outlookQs}`,
+    ics: `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`,
+  }
+}
+
+// Overzicht van één dag: welke uren vrij, gereserveerd, voorbij of van jou zijn
+function DagBalk({ datum, bezet, keuze, eigenLabel }: {
+  datum: string; bezet: Bezet[]; keuze?: { van: number; tot: number }; eigenLabel?: string
+}) {
+  const vandaag = vandaagIso()
+  const nuUur = new Date().getHours()
+  const uren = Array.from({ length: cfg.eindUur - cfg.beginUur }, (_, i) => cfg.beginUur + i)
+  const isKeuze = (h: number) => !!keuze && h >= keuze.van && h < keuze.tot
+  return (
+    <div>
+      <div className="grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${uren.length}, minmax(0, 1fr))` }}>
+        {uren.map(h => {
+          const eigen = isKeuze(h)
+          const bz = !eigen && bezet.some(b => b.datum === datum && h >= b.van && h < b.tot)
+          const voorbij = !eigen && !bz && datum === vandaag && h <= nuUur
+          return (
+            <div key={h}
+              title={`${uur(h)} tot ${uur(h + 1)}: ${eigen ? (eigenLabel || 'jouw keuze') : bz ? 'gereserveerd' : voorbij ? 'voorbij' : 'vrij'}`}
+              className={[
+                'h-7 rounded-[4px] border',
+                eigen ? 'bg-primary border-primary'
+                  : bz ? 'bg-black/70 border-black/70'
+                  : voorbij ? 'bg-black/5 border-transparent'
+                  : 'bg-white border-black/10',
+              ].join(' ')}
+            />
+          )
+        })}
+      </div>
+      <div className="grid text-[10px] text-muted mt-1" style={{ gridTemplateColumns: `repeat(${uren.length}, minmax(0, 1fr))` }}>
+        {uren.map(h => <span key={h}>{h}</span>)}
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted mt-2">
+        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-white border border-black/20" />Vrij</span>
+        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-black/70" />Gereserveerd</span>
+        {keuze && <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-primary" />{eigenLabel || 'Jouw keuze'}</span>}
+      </div>
+    </div>
+  )
+}
+
 // Demo-opslag voor lokaal testen zolang de Apps Script-URL nog niet is ingevuld
 const demoKey = 'debasis-demo-boekingen'
 const demoLezen = (): Bezet[] => {
@@ -78,9 +155,10 @@ export default function BookingCalendar() {
   const [van, setVan] = useState<number | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [melding, setMelding] = useState('')
-  // null = nog niet gekozen; verplicht kiezen tussen huurder en geen huurder
-  const [huurder, setHuurder] = useState<boolean | null>(null)
+  // Standaard huurder; wie geen kantoor huurt, zet het vinkje om
+  const [huurder, setHuurder] = useState(true)
   const [metMail, setMetMail] = useState(false)
+  const [geboektDoor, setGeboektDoor] = useState('')
 
   const laadBezet = () => {
     setLaden(true)
@@ -142,15 +220,16 @@ export default function BookingCalendar() {
     const f = new FormData(e.currentTarget)
     const naam = String(f.get('naam') || '').trim()
     const bedrijf = String(f.get('bedrijf') || '').trim()
-    if (!naam && !bedrijf) { setMelding('Vul je naam of bedrijfsnaam in.'); return }
+    if (!naam || !bedrijf) { setMelding('Vul je naam en bedrijfsnaam in.'); return }
+    setGeboektDoor(bedrijf)
     setMetMail(!!String(f.get('email') || '').trim())
     setStatus('versturen')
     setMelding('')
     try {
       const r = await verstuur({
         datum, van, uren,
-        naam, bedrijf, email: f.get('email'), website: f.get('website'), huurder: huurder === true,
-        factuur: huurder === false ? f.get('factuur') : '',
+        naam, bedrijf, email: f.get('email'), website: f.get('website'), huurder,
+        factuur: huurder ? '' : f.get('factuur'),
       })
       if (r.ok) {
         setStatus('klaar')
@@ -182,7 +261,28 @@ export default function BookingCalendar() {
         <p className="text-muted mb-1">
           {mooieDatum(datum)}, {uur(van)} tot {uur(van + uren)} uur
         </p>
-        <p className="text-muted text-sm mb-8">{metMail ? 'Je ontvangt een bevestiging per e-mail.' : 'Hij staat in de agenda. Tot dan!'}</p>
+        <p className="text-muted text-sm mb-6">{metMail ? 'Je ontvangt ook een bevestiging per e-mail.' : 'Hij staat in de agenda. Tot dan!'}</p>
+
+        <div className="text-left bg-surface/60 rounded-btn p-4 mb-6">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted mb-3">Zo ziet {mooieDatum(datum).split(' ')[0]} er nu uit</p>
+          <DagBalk datum={datum} bezet={bezet} keuze={{ van, tot: van + uren }} eigenLabel={`Jij (${geboektDoor})`} />
+        </div>
+
+        {(() => {
+          const l = agendaLinks(datum, van, van + uren)
+          const knop = 'inline-flex items-center justify-center px-4 py-2 rounded-btn border border-black/10 bg-white text-sm font-medium hover:border-black transition-colors'
+          return (
+            <div className="mb-8">
+              <p className="text-sm font-medium mb-3">Zet hem in je agenda</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <a href={l.google} target="_blank" rel="noopener noreferrer" className={knop}>Google Agenda</a>
+                <a href={l.outlook} target="_blank" rel="noopener noreferrer" className={knop}>Outlook</a>
+                <a href={l.ics} download="vergaderruimte-de-basis.ics" className={knop}>Apple / .ics</a>
+              </div>
+            </div>
+          )
+        })()}
+
         <button
           type="button"
           onClick={() => { setStatus('idle'); setVan(null); setDatum(null) }}
@@ -303,6 +403,11 @@ export default function BookingCalendar() {
                 </div>
               )}
 
+              <div className="mb-6">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted mb-2">Bezetting deze dag</p>
+                <DagBalk datum={datum} bezet={bezet} keuze={van !== null ? { van, tot: van + uren } : undefined} />
+              </div>
+
               {van !== null && (
                 <form onSubmit={onSubmit} className="space-y-3">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">3. Jouw gegevens</p>
@@ -313,19 +418,19 @@ export default function BookingCalendar() {
                       { waarde: false, tekst: 'Ik huur geen kantoor bij de Basis' },
                     ].map(o => (
                       <label key={String(o.waarde)} className="flex items-center gap-2 text-sm cursor-pointer select-none">
-                        <input type="checkbox" name="huurder" required={huurder === null}
+                        <input type="checkbox" name="huurder"
                           checked={huurder === o.waarde}
-                          onChange={e => { setHuurder(e.target.checked ? o.waarde : null); setMelding('') }}
+                          onChange={() => { setHuurder(o.waarde); setMelding('') }}
                           className="w-4 h-4 accent-black" />
                         {o.tekst}{o.waarde && cfg.huurderGratis ? <span className="font-bold">*</span> : null}
                       </label>
                     ))}
                   </fieldset>
-                  {huurder !== null && (
+                  {(
                     <>
-                      <input name="naam" autoComplete="name" placeholder="Naam" aria-label="Naam"
+                      <input name="naam" required autoComplete="name" placeholder="Naam" aria-label="Naam"
                         className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-                      <input name="bedrijf" autoComplete="organization" placeholder="Bedrijfsnaam" aria-label="Bedrijfsnaam"
+                      <input name="bedrijf" required autoComplete="organization" placeholder="Bedrijfsnaam" aria-label="Bedrijfsnaam"
                         className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                       <input name="email" type="email" required={huurder === false} autoComplete="email"
                         placeholder={huurder ? 'E-mailadres (optioneel, voor een bevestiging)' : 'E-mailadres'} aria-label="E-mailadres"
@@ -336,7 +441,6 @@ export default function BookingCalendar() {
                           aria-label="Factuurgegevens"
                           className="w-full bg-white border border-black/10 rounded-btn px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                       )}
-                      {huurder && <p className="text-xs text-muted">Naam of bedrijfsnaam is genoeg.</p>}
                     </>
                   )}
                   <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
