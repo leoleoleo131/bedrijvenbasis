@@ -12,6 +12,7 @@ export const reserveren = {
 
   // Tarieven (excl. btw), klein getoond onder de kalender
   tarieven: [
+    { label: '1 uur', prijs: 25 },
     { label: '2 uur', prijs: 45 },
     { label: 'Dagdeel (4 uur)', prijs: 85 },
     { label: 'Hele dag (8 uur)', prijs: 160 },
@@ -43,7 +44,7 @@ export type ReserverenConfig = typeof reserveren
 // Prijs excl. btw voor een boeking. 0 = gratis.
 export function prijsVoor(uren: number, huurder: boolean): number {
   const t = reserveren.tarieven
-  const basis = uren <= 2 ? t[0].prijs : uren <= 4 ? t[1].prijs : t[2].prijs
+  const basis = uren <= 1 ? t[0].prijs : uren <= 2 ? t[1].prijs : uren <= 4 ? t[2].prijs : t[3].prijs
   if (!huurder) return basis
   if (reserveren.huurderGratis && uren <= 2) return 0
   return basis * (100 - reserveren.huurderKorting) / 100

@@ -39,7 +39,7 @@ const faqItems = [
   },
   {
     vraag: 'Wat kost de vergaderruimte?',
-    antwoord: 'Twee uur kost €45, een dagdeel (4 uur) €85 en een hele dag (8 uur) €160, allemaal excl. btw. Koffie, thee en water zijn inbegrepen. Huurders van de Basis gebruiken de ruimte 1 of 2 uur gratis en krijgen 50% korting op een dagdeel (€42,50) of hele dag (€80). Twee of meer blokken van 2 uur achter elkaar worden gefactureerd met huurderskorting.',
+    antwoord: 'Eén uur kost €25, twee uur €45, een dagdeel (4 uur) €85 en een hele dag (8 uur) €160, allemaal excl. btw. Koffie, thee en water zijn inbegrepen. Huurders van de Basis gebruiken de ruimte 1 of 2 uur gratis en krijgen 50% korting op een dagdeel (€42,50) of hele dag (€80). Twee of meer blokken van 2 uur achter elkaar worden gefactureerd met huurderskorting.',
   },
   {
     vraag: 'Is er gratis parkeren bij de vergaderruimte?',

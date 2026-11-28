@@ -158,7 +158,8 @@ function mails_(r) {
     ? 'Gratis voor huurders (één blok van max. 2 uur). Twee of meer blokken achter elkaar worden gefactureerd met 50% huurderskorting.'
     : r.huurder && r.uren === 4 ? '€42,50 excl. btw (dagdeel, 50% huurderskorting). Dit wordt verrekend op je factuur.'
     : r.huurder ? '€80 excl. btw (hele dag, 50% huurderskorting). Dit wordt verrekend op je factuur.'
-    : r.uren <= 2 ? '€45 excl. btw (tot 2 uur). Je ontvangt hiervoor een factuur.'
+    : r.uren <= 1 ? '€25 excl. btw (1 uur). Je ontvangt hiervoor een factuur.'
+    : r.uren <= 2 ? '€45 excl. btw (2 uur). Je ontvangt hiervoor een factuur.'
     : r.uren === 4 ? '€85 excl. btw (dagdeel). Je ontvangt hiervoor een factuur.'
     : '€160 excl. btw (hele dag). Je ontvangt hiervoor een factuur.';
 
