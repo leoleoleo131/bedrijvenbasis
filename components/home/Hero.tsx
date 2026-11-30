@@ -38,12 +38,11 @@ export default function Hero() {
         </h1>
 
         <p className="text-lg text-white/85 max-w-xl mb-8">
-          {vanafPrijs && kleinste && grootste ? (
-            <>
-              Nu vrij: kantoren van {kleinste} tot {grootste} m², vanaf €{vanafPrijs} per maand excl. btw.{' '}
-            </>
-          ) : null}
-          WiFi, energie en schoonmaak zitten erin. Gratis parkeren en 24/7 toegang met je eigen sleutel.
+          Bedrijfsverzamelgebouw de Basis aan de Troelstraweg in Leeuwarden.{' '}
+          {vanafPrijs && kleinste && grootste
+            ? `Kantoorruimte huren van ${kleinste} tot ${grootste} m², vanaf €${vanafPrijs} per maand excl. btw.`
+            : 'Kantoorruimte huren met één vaste maandprijs.'}{' '}
+          Met vergaderruimte en virtueel kantoor in hetzelfde pand, vlak bij het centrum en de A31.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
