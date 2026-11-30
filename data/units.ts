@@ -49,6 +49,18 @@ export const units: Unit[] = [
     personen: '4-6 personen',
   },
   {
+    id: 'unit-10',
+    naam: 'Unit 10',
+    oppervlakte: 30,
+    prijs: 575,
+    status: 'beschikbaar',
+    verdieping: 'begane-grond',
+    omschrijving: 'Kantoorruimte van 30 m² op de begane grond. Beschikbaar per 1 maart 2027 voor €575 per maand.',
+    faciliteiten: ['Internet/WiFi', 'Gratis parkeren', '24/7 toegang'],
+    personen: '2-4 personen',
+    beschikbaarVanaf: 'Per 1 maart 2027',
+  },
+  {
     id: 'unit-11',
     naam: 'Unit 11',
     oppervlakte: 7,
