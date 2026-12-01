@@ -21,6 +21,7 @@ var CONFIG = {
   gesloten: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
   maxActiefPerEmail: 3,            // max. aantal openstaande reserveringen per e-mailadres
   eigenaarEmail: 'info@bedrijvenbasis.nl',
+  kopieEmail: 'leo@kooistra.com', // krijgt elke nieuwe reservering ook (bcc)
   afzenderNaam: 'De Basis Leeuwarden',
 };
 
@@ -209,6 +210,7 @@ function mails_(r) {
     name: 'Reserveringen website',
   };
   if (r.email) melding.replyTo = r.email;
+  if (CONFIG.kopieEmail) melding.bcc = CONFIG.kopieEmail;
   MailApp.sendEmail(melding);
 }
 
