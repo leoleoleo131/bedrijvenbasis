@@ -18,7 +18,7 @@ const plannen = [
       'Eigen zakelijk postadres (KVK-geschikt)',
       'Post gesorteerd en opgeborgen in je postkluis',
       'Post ophalen tijdens openingstijden (ma–vr 08:00–17:00)',
-      'Gratis WiFi en gebruik van openbare werkplekken',
+      'Gratis WiFi',
       'Ideaal als je in de buurt woont of werkt',
     ],
   },
@@ -30,7 +30,7 @@ const plannen = [
     punten: [
       'Eigen zakelijk postadres (KVK-geschikt)',
       'Post direct ingescand en doorgestuurd naar je e-mail',
-      'Gratis WiFi en gebruik van openbare werkplekken',
+      'Gratis WiFi',
       'Reclame filteren op verzoek',
       'Ideaal als je verder weg woont of veel onderweg bent',
     ],
@@ -73,7 +73,7 @@ const faqItems = [
   },
   {
     vraag: 'Kan ik ook de vergaderruimte gebruiken als virtueel kantoor huurder?',
-    antwoord: 'Ja. Als virtueel kantoor huurder kun je gebruik maken van de vergaderruimte (apart te reserveren) en de openbare werkplekken met gratis WiFi in het gebouw.',
+    antwoord: 'Ja. Als virtueel kantoor huurder kun je gebruik maken van de vergaderruimte (apart te reserveren).',
   },
   {
     vraag: 'Blijft mijn privéadres echt privé?',
